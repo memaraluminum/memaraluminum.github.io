@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="معمار للألومنيوم — أعمال ألومنيوم، واجهات زجاجية، كلادينج، مطابخ ألومنيوم، ديكورات وتشطيبات في الخصوص، القليوبية." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content="معمار للألومنيوم" />
+    <meta property="og:description" content="أعمال ألومنيوم، واجهات زجاجية، كلادينج، مطابخ ألومنيوم، ديكورات وتشطيبات في الخصوص، القليوبية." />
+    <meta property="og:image" content="img1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="معمار للألومنيوم" />
+    <meta name="twitter:description" content="أعمال ألومنيوم، واجهات زجاجية، كلادينج، مطابخ ألومنيوم، ديكورات وتشطيبات في الخصوص، القليوبية." />
+    <meta name="twitter:image" content="img1.jpg" />
+    <link rel="icon" href="data:," />
+    <title>معمار للألومنيوم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f5f6;
+        --surface: #ffffff;
+        --surface-2: #e9ebed;
+        --ink: #1c2126;
+        --ink-soft: #4b5560;
+        --line: #d6dade;
+        --accent: #b07d2b;
+        --accent-ink: #8a5f1d;
+        --accent-soft: #f3e8d3;
+        --steel: #39424c;
+        --hero-ink: #f5f2ec;
+        --shadow: 0 10px 30px rgba(28, 33, 38, 0.10);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14171a;
+          --surface: #1e2328;
+          --surface-2: #262c33;
+          --ink: #eceff1;
+          --ink-soft: #a7b0b8;
+          --line: #333b43;
+          --accent: #d29a3f;
+          --accent-ink: #e3ac55;
+          --accent-soft: #33291a;
+          --steel: #9fb0bf;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Tajawal", system-ui, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.8;
+      }
+      h1, h2, h3 { font-family: "Cairo", "Tajawal", sans-serif; line-height: 1.35; margin: 0; }
+      img { display: block; max-width: 100%; }
+      a { color: var(--accent-ink); }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      .wrap { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        isolation: isolate;
+        color: var(--hero-ink);
+        overflow: hidden;
+      }
+      .hero img.bg {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        z-index: -2;
+      }
+      .hero::after {
+        content: "";
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(16, 19, 22, 0.88) 0%, rgba(16, 19, 22, 0.55) 45%, rgba(16, 19, 22, 0.25) 100%);
+        z-index: -1;
+      }
+      .hero-inner { padding: 96px 20px 64px; }
+      .hero .brand {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.05rem;
+        letter-spacing: 0.01em;
+      }
+      .hero .brand .mark {
+        width: 38px; height: 38px; flex: none;
+        border: 2px solid var(--accent);
+        display: grid; place-items: center;
+        font-weight: 900; color: var(--accent);
+        background: rgba(16,19,22,0.45);
+      }
+      .hero h1 {
+        font-size: clamp(2.3rem, 6.5vw, 3.9rem);
+        font-weight: 900;
+        margin-top: 26px;
+        max-width: 16ch;
+      }
+      .hero h1 .accent { color: var(--accent); }
+      .hero p.lead {
+        margin: 18px 0 0;
+        font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+        max-width: 52ch;
+        color: #ddd8cd;
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 48px; padding: 10px 22px;
+        font-family: "Cairo", sans-serif; font-weight: 700; font-size: 1rem;
+        text-decoration: none; border-radius: 6px;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--accent); color: #1c1503; }
+      .btn-primary:hover { background: #c08c33; }
+      .btn-ghost { border: 1.5px solid rgba(245,242,236,0.55); color: var(--hero-ink); background: rgba(16,19,22,0.3); }
+      .btn-ghost:hover { border-color: var(--hero-ink); }
+      .hero-meta {
+        display: flex; flex-wrap: wrap; gap: 10px 28px;
+        margin-top: 42px; padding-top: 20px;
+        border-top: 1px solid rgba(245,242,236,0.28);
+        font-size: 0.98rem; color: #e6e1d6;
+      }
+      .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+      .hero-meta svg { flex: none; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 72px 0; }
+      .sec-head { max-width: 640px; margin-bottom: 38px; }
+      .sec-head h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; }
+      .sec-head p { color: var(--ink-soft); margin: 10px 0 0; }
+
+      .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .svc {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .svc .ph { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
+      .svc .ph img { width: 100%; height: 100%; object-fit: cover; }
+      .svc .ph.text-ph {
+        display: grid; place-items: center;
+        background:
+          repeating-linear-gradient(135deg, var(--surface-2) 0 14px, transparent 14px 28px),
+          var(--surface);
+      }
+      .svc .body { padding: 20px 22px 24px; }
+      .svc h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+      .svc p { margin: 0; color: var(--ink-soft); font-size: 0.99rem; line-height: 1.75; }
+      .svc .num {
+        font-family: "Cairo", sans-serif; font-weight: 900;
+        font-size: 2.6rem; color: var(--accent); line-height: 1;
+      }
+
+      /* ---------- About / workshop ---------- */
+      .about { background: var(--surface); border-block: 1px solid var(--line); }
+      .about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+      .about figure { margin: 0; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+      .about figure img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+      .about h2 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); font-weight: 800; margin-bottom: 14px; }
+      .about p { color: var(--ink-soft); margin: 0 0 14px; }
+      .ticks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+      .ticks li { display: flex; gap: 11px; align-items: flex-start; font-weight: 500; }
+      .ticks svg { flex: none; margin-top: 6px; }
+
+      /* ---------- Hours + contact ---------- */
+      .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+      .panel h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+      .hours { width: 100%; border-collapse: collapse; }
+      .hours td { padding: 9px 0; border-bottom: 1px dashed var(--line); }
+      .hours tr:last-child td { border-bottom: none; }
+      .hours td:last-child { text-align: left; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .panel p { color: var(--ink-soft); margin: 0 0 18px; }
+      .btn-fb {
+        background: #1877f2; color: #fff;
+        width: 100%; justify-content: center;
+      }
+      .btn-fb:hover { background: #0f66d6; }
+      .btn-fb svg { flex: none; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 26px 0 34px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }
+      footer a { min-height: 36px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 900px) {
+        .services { grid-template-columns: repeat(2, 1fr); }
+        .about-grid { grid-template-columns: 1fr; gap: 28px; }
+        .visit-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .services { grid-template-columns: 1fr; }
+        section { padding: 52px 0; }
+        .hero-inner { padding: 64px 20px 48px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ===== Hero ===== -->
+    <header class="hero">
+      <img class="bg" src="img1.jpg" alt="واجهة مبنى حديثة من الزجاج وقطاعات الألومنيوم" />
+      <div class="wrap hero-inner">
+        <span class="brand"><span class="mark">م</span> معمار للألومنيوم</span>
+        <h1>ألومنيوم وواجهات تُبنى <span class="accent">لتدوم</span></h1>
+        <p class="lead">ورشة متخصصة في أعمال الألومنيوم والديكور والتشطيبات: واجهات زجاجية، كلادينج، مطابخ وشبابيك وأبواب ألومنيوم، وأعمال إعلانات — تنفيذ دقيق وتشطيب نظيف من أول مقاس لحد التسليم.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">اتعرّف على خدماتنا</a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/memaraluminum.eg" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            الخصوص — محافظة القليوبية
+          </span>
+          <span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            السبت إلى الخميس: ٩ صباحًا – ٩ مساءً
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Services ===== -->
+    <section id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>خدماتنا</h2>
+          <p>ست خدمات أساسية بننفذها بخامات معتمدة وفريق فاهم شغله — للبيوت والمحلات والشركات.</p>
+        </div>
+        <div class="services">
+          <article class="svc">
+            <div class="ph"><img src="img2.jpg" alt="تصنيع شبابيك وأبواب الألومنيوم داخل الورشة" loading="lazy" /></div>
+            <div class="body">
+              <h3>شبابيك وأبواب ألومنيوم</h3>
+              <p>تصنيع وتركيب شبابيك وأبواب ألومنيوم بقطاعات قوية وعزل جيد للصوت والتراب، بمقاسات مضبوطة على مكانك بالظبط.</p>
+            </div>
+          </article>
+          <article class="svc">
+            <div class="ph"><img src="img3.jpg" alt="مطبخ ألومنيوم حديث بخزائن علوية وسفلية" loading="lazy" /></div>
+            <div class="body">
+              <h3>مطابخ ألومنيوم</h3>
+              <p>مطابخ ألومنيوم عملية تتحمل الرطوبة والحرارة وسهلة التنظيف، بتقسيمات تناسب مساحتك واستخدامك اليومي.</p>
+            </div>
+          </article>
+          <article class="svc">
+            <div class="ph"><img src="img1.jpg" alt="واجهة زجاجية حديثة لمبنى تجاري" loading="lazy" /></div>
+            <div class="body">
+              <h3>واجهات زجاجية</h3>
+              <p>واجهات زجاجية للمحلات والمباني الإدارية بإطارات ألومنيوم متينة وزجاج آمن، بشكل عصري يليق بنشاطك.</p>
+            </div>
+          </article>
+          <article class="svc">
+            <div class="ph"><img src="img4.jpg" alt="واجهة مبنى مغطاة بألواح كلادينج ألومنيوم" loading="lazy" /></div>
+            <div class="body">
+              <h3>كلادينج</h3>
+              <p>تكسية واجهات بألواح كلادينج بألوان وتشطيبات متعددة، حماية من عوامل الجو ومظهر ثابت لسنين.</p>
+            </div>
+          </article>
+          <article class="svc">
+            <div class="ph"><img src="img5.jpg" alt="تشطيب وديكور داخلي حديث لغرفة معيشة" loading="lazy" /></div>
+            <div class="body">
+              <h3>ديكورات وتشطيبات</h3>
+              <p>أعمال ديكور وتشطيبات داخلية وخارجية تكمل شكل المكان، من الفكرة والتنفيذ لحد آخر لمسة.</p>
+            </div>
+          </article>
+          <article class="svc">
+            <div class="ph"><img src="img6.jpg" alt="لافتة محل بحروف معدنية مضيئة على واجهة زجاجية" loading="lazy" /></div>
+            <div class="body">
+              <h3>أعمال إعلانات</h3>
+              <p>لافتات وواجهات إعلانية للمحلات والأنشطة التجارية بخامات تتحمل الشمس والمطر وتفضل واضحة.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about">
+      <div class="wrap about-grid">
+        <figure>
+          <img src="img2.jpg" alt="قطاعات وهياكل ألومنيوم جاهزة للتركيب داخل ورشة معمار" loading="lazy" />
+        </figure>
+        <div>
+          <h2>شغل ورشة… بمعايير مصنع</h2>
+          <p>«معمار للألومنيوم» نشاط متخصص في الديكور والتشطيبات وأعمال الألومنيوم، مقرّه الخصوص بمحافظة القليوبية. بنشتغل على الواجهات الزجاجية والكلادينج وأعمال الألومنيوم والإعلانات، وبنهتم إن كل شغلانة تطلع مظبوطة المقاس ونظيفة التشطيب.</p>
+          <p>سواء شغلانة بيت صغيرة أو واجهة محل كاملة، التعامل واحد: مقاس صح، خامة واضحة، وتنفيذ يلتزم بالاتفاق.</p>
+          <ul class="ticks">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              رفع مقاسات دقيق قبل التصنيع
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              قطاعات وخامات معتمدة تتحمل الاستخدام اليومي
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              تركيب وتشطيب نظيف والتزام بمواعيد التسليم
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Hours + contact ===== -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>زورنا أو كلّمنا</h2>
+          <p>التواصل والاستفسارات وحجز المعاينات كلها من خلال صفحتنا على فيسبوك.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="panel">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              مواعيد العمل
+            </h3>
+            <table class="hours">
+              <tr><td>السبت – الخميس</td><td>٩:٠٠ صباحًا – ٩:٠٠ مساءً</td></tr>
+              <tr><td>الجمعة</td><td>إجازة</td></tr>
+              <tr><td>المقر</td><td>الخصوص — القليوبية</td></tr>
+            </table>
+          </div>
+          <div class="panel">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              التواصل
+            </h3>
+            <p>لأي استفسار عن الأسعار أو المقاسات أو حجز معاينة، ابعتلنا رسالة على صفحة «معمار للألومنيوم» على فيسبوك وهنرد عليك في مواعيد العمل.</p>
+            <a class="btn btn-fb" href="https://www.facebook.com/memaraluminum.eg" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              راسلنا على فيسبوك
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span>معمار للألومنيوم — ديكور وتشطيبات، واجهات زجاجية، كلادينج، إعلانات وأعمال ألومنيوم.</span>
+        <a href="https://www.facebook.com/memaraluminum.eg" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+      </div>
+    </footer>
+
+  </body>
+</html>
