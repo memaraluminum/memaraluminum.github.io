@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلب عرض سعر — معمار للألومنيوم</title>
+<meta name="description" content="اطلب عرض سعر من معمار للألومنيوم: واجهات، كلادينج، كرتن وول، أبواب وشبابيك، حروف مضيئة. السعر حسب كل بند وما يتم الاتفاق عليه بعد المعاينة.">
+<style>
+body{font-family:system-ui,Tahoma,Arial,sans-serif;margin:0;background:#f7f4ec;color:#1c2b26;line-height:1.7}
+header{background:#123c30;color:#fff;padding:28px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:28px} header p{margin:0;opacity:.9}
+main{max-width:820px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:20px;margin-bottom:16px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cfc8b4;border-radius:10px;font:inherit;background:#fff}
+.item{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:end;border-top:1px dashed #e3ddcf;padding:10px 0}
+.item small{color:#5c6a63}
+.btn{display:block;text-align:center;background:#1faa59;color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:12px;margin:12px 0;border:0;width:100%;font:inherit;cursor:pointer}
+.btn.alt{background:#123c30}
+.note{background:#fff8e6;border:1px solid #ecd9a0;border-radius:12px;padding:14px}
+footer{text-align:center;padding:24px;color:#5c6a63}
+a{color:#123c30}
+</style>
+</head>
+<body>
+<header>
+<h1>معمار للألومنيوم</h1>
+<p>طلب عرض سعر — واجهات وألومنيوم وتشطيبات محلات</p>
+</header>
+<main>
+<div class="card">
+<h2>بيانات العمل</h2>
+<label>الاسم</label><input id="name" placeholder="اسمك">
+<label>نوع العمل</label>
+<select id="type">
+<option>واجهة محل</option><option>كلادينج</option><option>كرتن وول / واجهة زجاجية</option>
+<option>أبواب وشبابيك ألومنيوم</option><option>حروف مضيئة / يافطة</option>
+<option>استانلس وحديد</option><option>تشطيب محل</option><option>أخرى</option>
+</select>
+<label>المدينة / المحافظة</label><input id="city" placeholder="مثال: الخصوص، القليوبية">
+<label>المساحة التقريبية (م²) إن وجدت</label><input id="area" inputmode="decimal" placeholder="مثال: ٤٠">
+<label>هل يحتاج العمل سقالة؟</label>
+<select id="scaffold"><option>غير متأكد</option><option>نعم</option><option>لا</option></select>
+<label>تفاصيل إضافية</label><textarea id="notes" rows="3" placeholder="الخامات أو التشطيب المطلوب، المدة، أي ملاحظات"></textarea>
+</div>
+
+<div class="card">
+<h2>البنود المطلوبة (اختياري)</h2>
+<p>اختر البنود واكتب الكمية التقريبية إن عرفتها. السعر حسب كل بند وما يتم الاتفاق عليه بعد المعاينة.</p>
+<div id="items"></div>
+</div>
+
+<div class="card">
+<h2>إرسال الطلب</h2>
+<div class="note">السعر حسب كل بند وما يتم الاتفاق عليه لتنفيذ الأعمال، بعد المعاينة والاتفاق. شروط الدفع حسب الاتفاق. وبنرد في نفس اليوم.</div>
+<button class="btn" onclick="send()">إرسال طلب عرض السعر على واتساب</button>
+<a class="btn alt" href="https://wa.me/201124988697?text=%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%86%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%20%D9%84%D9%84%D8%A3%D9%84%D9%88%D9%85%D9%86%D9%8A%D9%88%D9%85">حجز معاينة على واتساب</a>
+<p>واتساب معمار: <a href="https://wa.me/201124988697">01124988697</a> — السبت إلى الخميس ٩ صباحًا إلى ٦ مساءً، الجمعة إجازة.</p>
+<p><a href="index.html">الرجوع للموقع الرئيسي</a> · <a href="expat.html">صفحة المغتربين</a></p>
+</div>
+</main>
+<footer>معمار للألومنيوم — الخصوص، القليوبية</footer>
+<script>
+const ITEMS=[
+["معاينة وقياس","مقطوع"],["رسم تنفيذي","مقطوع"],["كلادينج","م²"],["كرتن وول","م²"],
+["ستركتشر جلاس","م²"],["شبابيك وأبواب","عدد / م²"],["حروف أكريلك مضيئة","عدد"],
+["استانلس وحديد","مقطوع"],["أعمال مدنية مرتبطة","مقطوع"],["سقالة وسلامة","مقطوع"],
+["نقل وتركيب","مقطوع"],["كهرباء وإضاءة الحروف","مقطوع"],
+["تنظيف وتسليم وضمان","مقطوع"],["مصاريف إدارية","مقطوع"]];
+const box=document.getElementById('items');
+ITEMS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='item';
+ d.innerHTML=`<label style="margin:0"><input type="checkbox" id="c${i}" style="width:auto"> ${it[0]} <small>(${it[1]})</small></label><input id="q${i}" placeholder="الكمية">`;
+ box.appendChild(d);
+});
+function val(id){return document.getElementById(id).value.trim()}
+function send(){
+ let lines=["طلب عرض سعر — معمار للألومنيوم"];
+ if(val('name'))lines.push("الاسم: "+val('name'));
+ lines.push("نوع العمل: "+val('type'));
+ if(val('city'))lines.push("المدينة/المحافظة: "+val('city'));
+ if(val('area'))lines.push("المساحة التقريبية: "+val('area')+" م²");
+ lines.push("سقالة: "+val('scaffold'));
+ const chosen=[];
+ ITEMS.forEach((it,i)=>{if(document.getElementById('c'+i).checked){const q=val('q'+i);chosen.push("- "+it[0]+" ("+it[1]+")"+(q?": "+q:""));}});
+ if(chosen.length){lines.push("البنود:");lines.push(...chosen);}
+ if(val('notes'))lines.push("تفاصيل: "+val('notes'));
+ lines.push("السعر حسب كل بند وما يتم الاتفاق عليه بعد المعاينة.");
+ window.location.href="https://wa.me/201124988697?text="+encodeURIComponent(lines.join("\n"));
+}
+</script>
+</body>
+</html>
