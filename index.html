@@ -1,483 +1,491 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="معمار للالمونيوم — أعمال ألومنيوم، واجهات زجاجية، كلادينج، أبواب وشبابيك، ديكورات وتشطيبات في الخصوص، القليوبية." />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ar_EG" />
-    <meta property="og:title" content="معمار للالمونيوم" />
-    <meta property="og:description" content="أعمال ألومنيوم، واجهات زجاجية، كلادينج، أبواب وشبابيك، ديكورات وتشطيبات في الخصوص، القليوبية." />
-    <meta property="og:image" content="assets/projects/p01/001.webp" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="معمار للالمونيوم" />
-    <meta name="twitter:description" content="أعمال ألومنيوم، واجهات زجاجية، كلادينج، أبواب وشبابيك، ديكورات وتشطيبات في الخصوص، القليوبية." />
-    <meta name="twitter:image" content="assets/projects/p01/001.webp" />
-    <link rel="icon" type="image/svg+xml" href="logo.svg" />
-    <title>معمار للالمونيوم</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #f4f5f6;
-        --surface: #ffffff;
-        --surface-2: #e9ebed;
-        --ink: #1c2126;
-        --ink-soft: #4b5560;
-        --line: #d6dade;
-        --accent: #b07d2b;
-        --accent-ink: #8a5f1d;
-        --accent-soft: #f3e8d3;
-        --steel: #39424c;
-        --hero-ink: #f5f2ec;
-        --shadow: 0 10px 30px rgba(28, 33, 38, 0.10);
-        color-scheme: light;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #14171a;
-          --surface: #1e2328;
-          --surface-2: #262c33;
-          --ink: #eceff1;
-          --ink-soft: #a7b0b8;
-          --line: #333b43;
-          --accent: #d29a3f;
-          --accent-ink: #e3ac55;
-          --accent-soft: #33291a;
-          --steel: #9fb0bf;
-          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-          color-scheme: dark;
-        }
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "Tajawal", system-ui, sans-serif;
-        font-size: 1.0625rem;
-        line-height: 1.8;
-      }
-      h1, h2, h3 { font-family: "Cairo", "Tajawal", sans-serif; line-height: 1.35; margin: 0; }
-      img { display: block; max-width: 100%; }
-      a { color: var(--accent-ink); }
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-
-      .wrap { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
-
-      /* ---------- Hero ---------- */
-      .hero {
-        position: relative;
-        isolation: isolate;
-        color: var(--hero-ink);
-        overflow: hidden;
-      }
-      .hero img.bg {
-        position: absolute; inset: 0;
-        width: 100%; height: 100%;
-        object-fit: cover;
-        z-index: -2;
-      }
-      .hero::after {
-        content: "";
-        position: absolute; inset: 0;
-        background: linear-gradient(to top, rgba(16, 19, 22, 0.88) 0%, rgba(16, 19, 22, 0.55) 45%, rgba(16, 19, 22, 0.25) 100%);
-        z-index: -1;
-      }
-      .hero-inner { padding: 96px 20px 64px; }
-      .hero .brand {
-        display: inline-flex; align-items: center; gap: 10px;
-        font-family: "Cairo", sans-serif; font-weight: 800; font-size: 1.05rem;
-        letter-spacing: 0.01em;
-      }
-      .hero .brand .mark {
-        width: 34px; height: 34px; flex: none;
-        border: 2px solid var(--accent);
-        border-radius: 50%;
-        object-fit: contain;
-        padding: 5px;
-        box-sizing: border-box;
-        background: #f6f1e6;
-      }
-      .hero h1 {
-        font-size: clamp(2.3rem, 6.5vw, 3.9rem);
-        font-weight: 900;
-        margin-top: 26px;
-        max-width: 16ch;
-      }
-      .hero h1 .accent { color: var(--accent); }
-      .hero p.lead {
-        margin: 18px 0 0;
-        font-size: clamp(1.05rem, 2.6vw, 1.3rem);
-        max-width: 52ch;
-        color: #ddd8cd;
-      }
-      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-      .btn {
-        display: inline-flex; align-items: center; gap: 9px;
-        min-height: 48px; padding: 10px 22px;
-        font-family: "Cairo", sans-serif; font-weight: 700; font-size: 1rem;
-        text-decoration: none; border-radius: 6px;
-        transition: transform 0.15s ease, background 0.15s ease;
-      }
-      .btn:active { transform: scale(0.98); }
-      .btn-primary { background: var(--accent); color: #1c1503; }
-      .btn-primary:hover { background: #c08c33; }
-      .btn-ghost { border: 1.5px solid rgba(245,242,236,0.55); color: var(--hero-ink); background: rgba(16,19,22,0.3); }
-      .btn-ghost:hover { border-color: var(--hero-ink); }
-      .hero-meta {
-        display: flex; flex-wrap: wrap; gap: 10px 28px;
-        margin-top: 42px; padding-top: 20px;
-        border-top: 1px solid rgba(245,242,236,0.28);
-        font-size: 0.98rem; color: #e6e1d6;
-      }
-      .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-      .hero-meta svg { flex: none; }
-
-      /* ---------- Sections ---------- */
-      section { padding: 72px 0; }
-      .sec-head { max-width: 640px; margin-bottom: 38px; }
-      .sec-head h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; }
-      .sec-head p { color: var(--ink-soft); margin: 10px 0 0; }
-
-      .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-      .svc {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: var(--shadow);
-        display: flex; flex-direction: column;
-      }
-      .svc .ph { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
-      .svc .ph img { width: 100%; height: 100%; object-fit: cover; }
-      .svc .ph.text-ph {
-        display: grid; place-items: center;
-        background:
-          repeating-linear-gradient(135deg, var(--surface-2) 0 14px, transparent 14px 28px),
-          var(--surface);
-      }
-      .svc .body { padding: 20px 22px 24px; }
-      .svc h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
-      .svc p { margin: 0; color: var(--ink-soft); font-size: 0.99rem; line-height: 1.75; }
-      .svc .num {
-        font-family: "Cairo", sans-serif; font-weight: 900;
-        font-size: 2.6rem; color: var(--accent); line-height: 1;
-      }
-
-      /* ---------- About / workshop ---------- */
-      .about { background: var(--surface); border-block: 1px solid var(--line); }
-      .about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
-      .about figure { margin: 0; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
-      .about figure img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
-      .about h2 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); font-weight: 800; margin-bottom: 14px; }
-      .about p { color: var(--ink-soft); margin: 0 0 14px; }
-      .ticks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
-      .ticks li { display: flex; gap: 11px; align-items: flex-start; font-weight: 500; }
-      .ticks svg { flex: none; margin-top: 6px; }
-
-      /* ---------- Hours + contact ---------- */
-      .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-      .panel {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 28px;
-        box-shadow: var(--shadow);
-      }
-      .panel h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-      .hours { width: 100%; border-collapse: collapse; }
-      .hours td { padding: 9px 0; border-bottom: 1px dashed var(--line); }
-      .hours tr:last-child td { border-bottom: none; }
-      .hours td:last-child { text-align: left; font-weight: 700; font-variant-numeric: tabular-nums; }
-      .panel p { color: var(--ink-soft); margin: 0 0 18px; }
-      .btn-fb {
-        background: #1877f2; color: #fff;
-        width: 100%; justify-content: center;
-      }
-      .btn-fb:hover { background: #0f66d6; }
-      .btn-fb svg { flex: none; }
-
-      footer {
-        border-top: 1px solid var(--line);
-        padding: 26px 0 34px;
-        color: var(--ink-soft);
-        font-size: 0.95rem;
-      }
-      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }
-      footer a { min-height: 36px; display: inline-flex; align-items: center; }
-
-      @media (max-width: 900px) {
-        .services { grid-template-columns: repeat(2, 1fr); }
-        .about-grid { grid-template-columns: 1fr; gap: 28px; }
-        .visit-grid { grid-template-columns: 1fr; }
-      }
-      @media (max-width: 560px) {
-        .services { grid-template-columns: 1fr; }
-        section { padding: 52px 0; }
-        .hero-inner { padding: 64px 20px 48px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        .btn { transition: none; }
-      }
-    </style>
-  </head>
-  <body>
-
-    <!-- ===== Hero ===== -->
-    <header class="hero">
-      <img class="bg" src="assets/projects/p01/001.webp" alt="واجهة مبنى حديثة من الزجاج وقطاعات الألومنيوم" />
-      <div class="wrap hero-inner">
-        <span class="brand"><img class="mark" src="logo.svg" alt="شعار معمار للالمونيوم" /> معمار للالمونيوم</span>
-        <h1>ألومنيوم وواجهات تُبنى <span class="accent">لتدوم</span></h1>
-        <p class="lead">ورشة متخصصة في أعمال الألومنيوم والديكور والتشطيبات: واجهات زجاجية، كلادينج، وشبابيك وأبواب ألومنيوم، وأعمال إعلانات — تنفيذ دقيق وتشطيب نظيف من أول مقاس لحد التسليم.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#services">اتعرّف على خدماتنا</a>
-          <a class="btn btn-primary" href="quote.html">اطلب عرض سعر</a>
-          <a class="btn btn-ghost" href="expat.html">تشطيب للمغتربين</a>
-          <a class="btn btn-ghost" href="https://www.facebook.com/memaraluminum.eg" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
-        </div>
-        <div class="hero-meta">
-          <span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            الخصوص — محافظة القليوبية
-          </span>
-          <span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            السبت إلى الخميس: ٩ صباحًا – ٦ مساءً
-          </span>
-        </div>
-      </div>
-    </header>
-
-    <!-- ===== Services ===== -->
-    <section id="services">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>خدماتنا</h2>
-          <p>ست خدمات أساسية بننفذها بخامات معتمدة وفريق فاهم شغله — للبيوت والمحلات والشركات.</p>
-        </div>
-        <div class="services">
-          <article class="svc">
-            <div class="ph"><img src="assets/projects/p56/001.webp" alt="شبابيك وأبواب ألومنيوم من مشروعات معمار" loading="lazy" /></div>
-            <div class="body">
-              <h3>شبابيك وأبواب ألومنيوم</h3>
-              <p>تصنيع وتركيب شبابيك وأبواب ألومنيوم بقطاعات قوية وعزل جيد للصوت والتراب، بمقاسات مضبوطة على مكانك بالظبط.</p>
-            </div>
-          </article>
-          <article class="svc">
-            <div class="ph"><img src="assets/projects/p56/002.webp" alt="أعمال ألومنيوم داخلية من مشروعات معمار" loading="lazy" /></div>
-            <div class="body">
-              <h3>أبواب وشبابيك داخلية</h3>
-              <p>أبواب وشبابيك ألومنيوم داخلية بقطاعاتها، بمقاسات مضبوطة وتشطيب نظيف يناسب البيت والمكتب.</p>
-            </div>
-          </article>
-          <article class="svc">
-            <div class="ph"><img src="assets/projects/p01/001.webp" alt="واجهة زجاجية حديثة لمبنى تجاري" loading="lazy" /></div>
-            <div class="body">
-              <h3>واجهات زجاجية</h3>
-              <p>واجهات زجاجية للمحلات والمباني الإدارية بإطارات ألومنيوم متينة وزجاج آمن، بشكل عصري يليق بنشاطك.</p>
-            </div>
-          </article>
-          <article class="svc">
-            <div class="ph"><img src="assets/projects/p07/001.webp" alt="واجهة كلادينج من مشروعات معمار" loading="lazy" /></div>
-            <div class="body">
-              <h3>كلادينج</h3>
-              <p>تكسية واجهات بألواح كلادينج بألوان وتشطيبات متعددة، حماية من عوامل الجو ومظهر ثابت لسنين.</p>
-            </div>
-          </article>
-          <article class="svc">
-            <div class="ph"><img src="assets/projects/p17/001.webp" alt="تشطيبات وديكور من مشروعات معمار" loading="lazy" /></div>
-            <div class="body">
-              <h3>ديكورات وتشطيبات</h3>
-              <p>أعمال ديكور وتشطيبات داخلية وخارجية تكمل شكل المكان، من الفكرة والتنفيذ لحد آخر لمسة.</p>
-            </div>
-          </article>
-          <article class="svc">
-            <div class="ph"><img src="assets/projects/p29/001.webp" alt="يافطة كلادينج من مشروعات معمار" loading="lazy" /></div>
-            <div class="body">
-              <h3>أعمال إعلانات</h3>
-              <p>لافتات وواجهات إعلانية للمحلات والأنشطة التجارية بخامات تتحمل الشمس والمطر وتفضل واضحة.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== About ===== -->
-    <section class="about">
-      <div class="wrap about-grid">
-        <figure>
-          <img src="assets/projects/p11/001.webp" alt="واجهة من مشروعات معمار للالمونيوم" loading="lazy" />
-        </figure>
-        <div>
-          <h2>شغل ورشة… بمعايير مصنع</h2>
-          <p>«معمار للالمونيوم» نشاط متخصص في الديكور والتشطيبات وأعمال الألومنيوم، مقرّه الخصوص بمحافظة القليوبية. بنشتغل على الواجهات الزجاجية والكلادينج وأعمال الألومنيوم والإعلانات، وبنهتم إن كل شغلانة تطلع مظبوطة المقاس ونظيفة التشطيب.</p>
-          <p>سواء شغلانة بيت صغيرة أو واجهة محل كاملة، التعامل واحد: مقاس صح، خامة واضحة، وتنفيذ يلتزم بالاتفاق.</p>
-          <ul class="ticks">
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              رفع مقاسات دقيق قبل التصنيع
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              قطاعات وخامات معتمدة تتحمل الاستخدام اليومي
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b07d2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              تركيب وتشطيب نظيف والتزام بمواعيد التسليم
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Hours + contact ===== -->
-    <section>
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>زورنا أو كلّمنا</h2>
-          <p>التواصل والاستفسارات وحجز المعاينات كلها من خلال صفحتنا على فيسبوك.</p>
-        </div>
-        <div class="visit-grid">
-          <div class="panel">
-            <h3>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              مواعيد العمل
-            </h3>
-            <table class="hours">
-              <tr><td>السبت – الخميس</td><td>٩:٠٠ صباحًا – ٦:٠٠ مساءً</td></tr>
-              <tr><td>الجمعة</td><td>إجازة</td></tr>
-              <tr><td>المقر</td><td>الخصوص — القليوبية</td></tr>
-            </table>
-          </div>
-          <div class="panel">
-            <h3>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              التواصل
-            </h3>
-            <p>لأي استفسار عن الأسعار أو المقاسات أو حجز معاينة، ابعتلنا رسالة على صفحة «معمار للالمونيوم» على فيسبوك وهنرد عليك في مواعيد العمل.</p>
-            <a class="btn btn-fb" href="https://www.facebook.com/memaraluminum.eg" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              راسلنا على فيسبوك
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="wrap">
-        <span>معمار للالمونيوم — ديكور وتشطيبات، واجهات زجاجية، كلادينج، إعلانات وأعمال ألومنيوم.</span>
-        <a href="https://www.facebook.com/memaraluminum.eg" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
-      </div>
-    </footer>
-
-  
-<section id="projects"><div class="wrap"><h2>من مشاريعنا</h2>
-<p>72 مشروعًا منفذًا — 1069 صورة من أعمالنا الحقيقية. اضغط أي مشروع لتصفح كل صوره.</p>
-<input id="proj-search" type="search" placeholder="ابحث عن مشروع أو مكان..." aria-label="بحث المشاريع">
-<div class="proj-grid"><article class="proj" data-title="بوابة مطار العاصمة الدولي"><button class="proj-open" data-id="p01"><img loading="lazy" src="assets/projects/p01/001.webp" alt="بوابة مطار العاصمة الدولي"><span>بوابة مطار العاصمة الدولي<small>75 صورة</small></span></button></article>
-<article class="proj" data-title="مول سكاي دجلة بالعاشر من رمضان"><button class="proj-open" data-id="p02"><img loading="lazy" src="assets/projects/p02/001.webp" alt="مول سكاي دجلة بالعاشر من رمضان"><span>مول سكاي دجلة بالعاشر من رمضان<small>47 صورة</small></span></button></article>
-<article class="proj" data-title="مديرية أمن أسيوط بمحافظة أسيوط"><button class="proj-open" data-id="p03"><img loading="lazy" src="assets/projects/p03/001.webp" alt="مديرية أمن أسيوط بمحافظة أسيوط"><span>مديرية أمن أسيوط بمحافظة أسيوط<small>45 صورة</small></span></button></article>
-<article class="proj" data-title="مطعم كفر عبده"><button class="proj-open" data-id="p04"><img loading="lazy" src="assets/projects/p04/001.webp" alt="مطعم كفر عبده"><span>مطعم كفر عبده<small>53 صورة</small></span></button></article>
-<article class="proj" data-title="المطبعة بالحي الحادي عشر بمدينة 6 أكتوبر"><button class="proj-open" data-id="p05"><img loading="lazy" src="assets/projects/p05/001.webp" alt="المطبعة بالحي الحادي عشر بمدينة 6 أكتوبر"><span>المطبعة بالحي الحادي عشر بمدينة 6 أكتوبر<small>39 صورة</small></span></button></article>
-<article class="proj" data-title="واجهة مبنى حمامات السباحة بالنادي الأهلي بمدينة نصر"><button class="proj-open" data-id="p06"><img loading="lazy" src="assets/projects/p06/001.webp" alt="واجهة مبنى حمامات السباحة بالنادي الأهلي بمدينة نصر"><span>واجهة مبنى حمامات السباحة بالنادي الأهلي بمدينة نصر<small>26 صورة</small></span></button></article>
-<article class="proj" data-title="واجهة كلادينج إماراتي بشارع الجمهورية برمسيس أمام توكيل APT"><button class="proj-open" data-id="p07"><img loading="lazy" src="assets/projects/p07/001.webp" alt="واجهة كلادينج إماراتي بشارع الجمهورية برمسيس أمام توكيل APT"><span>واجهة كلادينج إماراتي بشارع الجمهورية برمسيس أمام توكيل APT<small>56 صورة</small></span></button></article>
-<article class="proj" data-title="كابينة صراف بنك التعمير والإسكان بمدينة العبور الحي الثاني"><button class="proj-open" data-id="p08"><img loading="lazy" src="assets/projects/p08/001.webp" alt="كابينة صراف بنك التعمير والإسكان بمدينة العبور الحي الثاني"><span>كابينة صراف بنك التعمير والإسكان بمدينة العبور الحي الثاني<small>33 صورة</small></span></button></article>
-<article class="proj" data-title="سنتر الأستاذ داخل جامعة الأزهر"><button class="proj-open" data-id="p09"><img loading="lazy" src="assets/projects/p09/001.webp" alt="سنتر الأستاذ داخل جامعة الأزهر"><span>سنتر الأستاذ داخل جامعة الأزهر<small>22 صورة</small></span></button></article>
-<article class="proj" data-title="مول تجاري بمحافظة المنيا الجديدة"><button class="proj-open" data-id="p10"><img loading="lazy" src="assets/projects/p10/001.webp" alt="مول تجاري بمحافظة المنيا الجديدة"><span>مول تجاري بمحافظة المنيا الجديدة<small>15 صورة</small></span></button></article>
-<article class="proj" data-title="كاسكادا بلازا بالتجمع"><button class="proj-open" data-id="p11"><img loading="lazy" src="assets/projects/p11/001.webp" alt="كاسكادا بلازا بالتجمع"><span>كاسكادا بلازا بالتجمع<small>14 صورة</small></span></button></article>
-<article class="proj" data-title="استاد كرة القدم بالكيان العسكري بالعاصمة الإدارية"><button class="proj-open" data-id="p12"><img loading="lazy" src="assets/projects/p12/001.webp" alt="استاد كرة القدم بالكيان العسكري بالعاصمة الإدارية"><span>استاد كرة القدم بالكيان العسكري بالعاصمة الإدارية<small>11 صورة</small></span></button></article>
-<article class="proj" data-title="عدة محلات تجارية أسفل كوبري بالتجمع الخامس"><button class="proj-open" data-id="p13"><img loading="lazy" src="assets/projects/p13/001.webp" alt="عدة محلات تجارية أسفل كوبري بالتجمع الخامس"><span>عدة محلات تجارية أسفل كوبري بالتجمع الخامس<small>11 صورة</small></span></button></article>
-<article class="proj" data-title="محطة وقود طريق العلمين"><button class="proj-open" data-id="p14"><img loading="lazy" src="assets/projects/p14/001.webp" alt="محطة وقود طريق العلمين"><span>محطة وقود طريق العلمين<small>8 صورة</small></span></button></article>
-<article class="proj" data-title="مول تجاري بالتجمع الأول - تجاليد كلادينج"><button class="proj-open" data-id="p15"><img loading="lazy" src="assets/projects/p15/001.webp" alt="مول تجاري بالتجمع الأول - تجاليد كلادينج"><span>مول تجاري بالتجمع الأول - تجاليد كلادينج<small>6 صورة</small></span></button></article>
-<article class="proj" data-title="مطار سفنكس الدولي"><button class="proj-open" data-id="p16"><img loading="lazy" src="assets/projects/p16/001.webp" alt="مطار سفنكس الدولي"><span>مطار سفنكس الدولي<small>4 صورة</small></span></button></article>
-<article class="proj" data-title="كافيه كوكب الشرق بحدائق القبة"><button class="proj-open" data-id="p17"><img loading="lazy" src="assets/projects/p17/001.webp" alt="كافيه كوكب الشرق بحدائق القبة"><span>كافيه كوكب الشرق بحدائق القبة<small>22 صورة</small></span></button></article>
-<article class="proj" data-title="حلواني راسبيري بموقف العمارة ببشتيل"><button class="proj-open" data-id="p18"><img loading="lazy" src="assets/projects/p18/001.webp" alt="حلواني راسبيري بموقف العمارة ببشتيل"><span>حلواني راسبيري بموقف العمارة ببشتيل<small>9 صورة</small></span></button></article>
-<article class="proj" data-title="مطعم الفاروق للمأكولات البحرية بمحافظة سوهاج"><button class="proj-open" data-id="p19"><img loading="lazy" src="assets/projects/p19/001.webp" alt="مطعم الفاروق للمأكولات البحرية بمحافظة سوهاج"><span>مطعم الفاروق للمأكولات البحرية بمحافظة سوهاج<small>6 صورة</small></span></button></article>
-<article class="proj" data-title="أوناتي إيجيبت ترافيل بعمارات طيبة بالمعادي"><button class="proj-open" data-id="p20"><img loading="lazy" src="assets/projects/p20/001.webp" alt="أوناتي إيجيبت ترافيل بعمارات طيبة بالمعادي"><span>أوناتي إيجيبت ترافيل بعمارات طيبة بالمعادي<small>19 صورة</small></span></button></article>
-<article class="proj" data-title="مؤسسة المستشار أسامة الشيمي للمحاماة والاستشارات القانونية بشارع التروللي بعين شمس"><button class="proj-open" data-id="p21"><img loading="lazy" src="assets/projects/p21/001.webp" alt="مؤسسة المستشار أسامة الشيمي للمحاماة والاستشارات القانونية بشارع التروللي بعين شمس"><span>مؤسسة المستشار أسامة الشيمي للمحاماة والاستشارات القانونية بشارع التروللي بعين شمس<small>17 صورة</small></span></button></article>
-<article class="proj" data-title="البنك الزراعي المصري فرع قرية العصلوجي ببلبيس"><button class="proj-open" data-id="p22"><img loading="lazy" src="assets/projects/p22/001.webp" alt="البنك الزراعي المصري فرع قرية العصلوجي ببلبيس"><span>البنك الزراعي المصري فرع قرية العصلوجي ببلبيس<small>21 صورة</small></span></button></article>
-<article class="proj" data-title="عينة مبدئية لواجهة مبنى هيئة الطاقة الشمسية بمدينة نصر"><button class="proj-open" data-id="p23"><img loading="lazy" src="assets/projects/p23/001.webp" alt="عينة مبدئية لواجهة مبنى هيئة الطاقة الشمسية بمدينة نصر"><span>عينة مبدئية لواجهة مبنى هيئة الطاقة الشمسية بمدينة نصر<small>14 صورة</small></span></button></article>
-<article class="proj" data-title="حضانة رينبو بعبور الشباب الحي الثامن"><button class="proj-open" data-id="p24"><img loading="lazy" src="assets/projects/p24/001.webp" alt="حضانة رينبو بعبور الشباب الحي الثامن"><span>حضانة رينبو بعبور الشباب الحي الثامن<small>11 صورة</small></span></button></article>
-<article class="proj" data-title="البنك الزراعي المصري — فرع قرية قلهانة بمحافظة الفيوم"><button class="proj-open" data-id="p25"><img loading="lazy" src="assets/projects/p25/001.webp" alt="البنك الزراعي المصري — فرع قرية قلهانة بمحافظة الفيوم"><span>البنك الزراعي المصري — فرع قرية قلهانة بمحافظة الفيوم<small>11 صورة</small></span></button></article>
-<article class="proj" data-title="البنك الزراعي المصري — قرية زاوية الناعورة (نادر) بمحافظة المنوفية"><button class="proj-open" data-id="p26"><img loading="lazy" src="assets/projects/p26/001.webp" alt="البنك الزراعي المصري — قرية زاوية الناعورة (نادر) بمحافظة المنوفية"><span>البنك الزراعي المصري — قرية زاوية الناعورة (نادر) بمحافظة المنوفية<small>8 صورة</small></span></button></article>
-<article class="proj" data-title="واجهة مستشفى حميات الغردقة"><button class="proj-open" data-id="p27"><img loading="lazy" src="assets/projects/p27/001.webp" alt="واجهة مستشفى حميات الغردقة"><span>واجهة مستشفى حميات الغردقة<small>5 صورة</small></span></button></article>
-<article class="proj" data-title="المستشفى البيطري الألماني بالحجاز بجانب المستشفى الوطني للعيون"><button class="proj-open" data-id="p28"><img loading="lazy" src="assets/projects/p28/001.webp" alt="المستشفى البيطري الألماني بالحجاز بجانب المستشفى الوطني للعيون"><span>المستشفى البيطري الألماني بالحجاز بجانب المستشفى الوطني للعيون<small>4 صورة</small></span></button></article>
-<article class="proj" data-title="يافطة كلادينج إماراتي برمسيس - شركة خدمات أمن صناعي"><button class="proj-open" data-id="p29"><img loading="lazy" src="assets/projects/p29/001.webp" alt="يافطة كلادينج إماراتي برمسيس - شركة خدمات أمن صناعي"><span>يافطة كلادينج إماراتي برمسيس - شركة خدمات أمن صناعي<small>37 صورة</small></span></button></article>
-<article class="proj" data-title="شلبي مأمون للدعاية والإعلان بمسلسل التلفزيوني شرق الدلتا"><button class="proj-open" data-id="p30"><img loading="lazy" src="assets/projects/p30/001.webp" alt="شلبي مأمون للدعاية والإعلان بمسلسل التلفزيوني شرق الدلتا"><span>شلبي مأمون للدعاية والإعلان بمسلسل التلفزيوني شرق الدلتا<small>25 صورة</small></span></button></article>
-<article class="proj" data-title="يافطة كلادينج بسوق خضار 6 أكتوبر"><button class="proj-open" data-id="p31"><img loading="lazy" src="assets/projects/p31/001.webp" alt="يافطة كلادينج بسوق خضار 6 أكتوبر"><span>يافطة كلادينج بسوق خضار 6 أكتوبر<small>16 صورة</small></span></button></article>
-<article class="proj" data-title="أونو كوزمتكس بمدينة 6 أكتوبر الحي العاشر"><button class="proj-open" data-id="p32"><img loading="lazy" src="assets/projects/p32/001.webp" alt="أونو كوزمتكس بمدينة 6 أكتوبر الحي العاشر"><span>أونو كوزمتكس بمدينة 6 أكتوبر الحي العاشر<small>20 صورة</small></span></button></article>
-<article class="proj" data-title="ماركت نور الإسلام بشارع جسر السويس"><button class="proj-open" data-id="p33"><img loading="lazy" src="assets/projects/p33/001.webp" alt="ماركت نور الإسلام بشارع جسر السويس"><span>ماركت نور الإسلام بشارع جسر السويس<small>23 صورة</small></span></button></article>
-<article class="proj" data-title="محل ملابس زيانا بالحجاز بجانب المستشفى الوطني للعيون"><button class="proj-open" data-id="p34"><img loading="lazy" src="assets/projects/p34/001.webp" alt="محل ملابس زيانا بالحجاز بجانب المستشفى الوطني للعيون"><span>محل ملابس زيانا بالحجاز بجانب المستشفى الوطني للعيون<small>19 صورة</small></span></button></article>
-<article class="proj" data-title="يافطة سيركل K بمدينة نصر الحي السابع"><button class="proj-open" data-id="p35"><img loading="lazy" src="assets/projects/p35/001.webp" alt="يافطة سيركل K بمدينة نصر الحي السابع"><span>يافطة سيركل K بمدينة نصر الحي السابع<small>16 صورة</small></span></button></article>
-<article class="proj" data-title="بيوتي صالون ريڤا بالحجاز بجانب المستشفى الوطني للعيون"><button class="proj-open" data-id="p36"><img loading="lazy" src="assets/projects/p36/001.webp" alt="بيوتي صالون ريڤا بالحجاز بجانب المستشفى الوطني للعيون"><span>بيوتي صالون ريڤا بالحجاز بجانب المستشفى الوطني للعيون<small>16 صورة</small></span></button></article>
-<article class="proj" data-title="مايكل براندز لإكسسوارات الموبايل بشارع شبرا بشبرا مصر"><button class="proj-open" data-id="p37"><img loading="lazy" src="assets/projects/p37/001.webp" alt="مايكل براندز لإكسسوارات الموبايل بشارع شبرا بشبرا مصر"><span>مايكل براندز لإكسسوارات الموبايل بشارع شبرا بشبرا مصر<small>15 صورة</small></span></button></article>
-<article class="proj" data-title="يافطة هاشتاج بمنطقة التاشتوشي في باب الشعرية"><button class="proj-open" data-id="p38"><img loading="lazy" src="assets/projects/p38/001.webp" alt="يافطة هاشتاج بمنطقة التاشتوشي في باب الشعرية"><span>يافطة هاشتاج بمنطقة التاشتوشي في باب الشعرية<small>13 صورة</small></span></button></article>
-<article class="proj" data-title="محل فور تيم بالعتبة سوق الكهرباء"><button class="proj-open" data-id="p39"><img loading="lazy" src="assets/projects/p39/001.webp" alt="محل فور تيم بالعتبة سوق الكهرباء"><span>محل فور تيم بالعتبة سوق الكهرباء<small>22 صورة</small></span></button></article>
-<article class="proj" data-title="معرض أثاث وموبيليا جاستن بمدينة نصر"><button class="proj-open" data-id="p40"><img loading="lazy" src="assets/projects/p40/001.webp" alt="معرض أثاث وموبيليا جاستن بمدينة نصر"><span>معرض أثاث وموبيليا جاستن بمدينة نصر<small>11 صورة</small></span></button></article>
-<article class="proj" data-title="محل مكة للموبايل بشارع أحمد عصمت بعين شمس"><button class="proj-open" data-id="p41"><img loading="lazy" src="assets/projects/p41/001.webp" alt="محل مكة للموبايل بشارع أحمد عصمت بعين شمس"><span>محل مكة للموبايل بشارع أحمد عصمت بعين شمس<small>11 صورة</small></span></button></article>
-<article class="proj" data-title="برازر للأثاث المكتبي بمدينة نصر"><button class="proj-open" data-id="p42"><img loading="lazy" src="assets/projects/p42/001.webp" alt="برازر للأثاث المكتبي بمدينة نصر"><span>برازر للأثاث المكتبي بمدينة نصر<small>11 صورة</small></span></button></article>
-<article class="proj" data-title="يافطة أسعارنا بمؤسسة الزكاة"><button class="proj-open" data-id="p43"><img loading="lazy" src="assets/projects/p43/001.webp" alt="يافطة أسعارنا بمؤسسة الزكاة"><span>يافطة أسعارنا بمؤسسة الزكاة<small>9 صورة</small></span></button></article>
-<article class="proj" data-title="يافطة فلافور لاند بشارع محمد الخلفاوي شبرا مصر"><button class="proj-open" data-id="p44"><img loading="lazy" src="assets/projects/p44/001.webp" alt="يافطة فلافور لاند بشارع محمد الخلفاوي شبرا مصر"><span>يافطة فلافور لاند بشارع محمد الخلفاوي شبرا مصر<small>10 صورة</small></span></button></article>
-<article class="proj" data-title="تونيزن بوسط البلد"><button class="proj-open" data-id="p45"><img loading="lazy" src="assets/projects/p45/001.webp" alt="تونيزن بوسط البلد"><span>تونيزن بوسط البلد<small>10 صورة</small></span></button></article>
-<article class="proj" data-title="المدينة المنورة للمجمدات"><button class="proj-open" data-id="p46"><img loading="lazy" src="assets/projects/p46/001.webp" alt="المدينة المنورة للمجمدات"><span>المدينة المنورة للمجمدات<small>21 صورة</small></span></button></article>
-<article class="proj" data-title="الرويش صالون حلاقة رجالي بالخصوص"><button class="proj-open" data-id="p47"><img loading="lazy" src="assets/projects/p47/001.webp" alt="الرويش صالون حلاقة رجالي بالخصوص"><span>الرويش صالون حلاقة رجالي بالخصوص<small>7 صورة</small></span></button></article>
-<article class="proj" data-title="يافطة كلادينج بساقية مكي بالجيزة"><button class="proj-open" data-id="p48"><img loading="lazy" src="assets/projects/p48/001.webp" alt="يافطة كلادينج بساقية مكي بالجيزة"><span>يافطة كلادينج بساقية مكي بالجيزة<small>6 صورة</small></span></button></article>
-<article class="proj" data-title="اسكرينة وجراب بمول شبرا على الكورنيش"><button class="proj-open" data-id="p49"><img loading="lazy" src="assets/projects/p49/001.webp" alt="اسكرينة وجراب بمول شبرا على الكورنيش"><span>اسكرينة وجراب بمول شبرا على الكورنيش<small>6 صورة</small></span></button></article>
-<article class="proj" data-title="سنتر حبيبة ستايل بالعتبة"><button class="proj-open" data-id="p50"><img loading="lazy" src="assets/projects/p50/001.webp" alt="سنتر حبيبة ستايل بالعتبة"><span>سنتر حبيبة ستايل بالعتبة<small>6 صورة</small></span></button></article>
-<article class="proj" data-title="مصنع بالعين السخنة بالمنطقة الصناعية"><button class="proj-open" data-id="p51"><img loading="lazy" src="assets/projects/p51/001.webp" alt="مصنع بالعين السخنة بالمنطقة الصناعية"><span>مصنع بالعين السخنة بالمنطقة الصناعية<small>17 صورة</small></span></button></article>
-<article class="proj" data-title="مصنع بالمنطقة الصناعية بالروبيكي بمدينة بدر"><button class="proj-open" data-id="p52"><img loading="lazy" src="assets/projects/p52/001.webp" alt="مصنع بالمنطقة الصناعية بالروبيكي بمدينة بدر"><span>مصنع بالمنطقة الصناعية بالروبيكي بمدينة بدر<small>14 صورة</small></span></button></article>
-<article class="proj" data-title="مصنع أجيليتي بالمنطقة الصناعية بمدينة بدر"><button class="proj-open" data-id="p53"><img loading="lazy" src="assets/projects/p53/001.webp" alt="مصنع أجيليتي بالمنطقة الصناعية بمدينة بدر"><span>مصنع أجيليتي بالمنطقة الصناعية بمدينة بدر<small>7 صورة</small></span></button></article>
-<article class="proj" data-title="مصنع بالمنطقة الصناعية بالعاشر من رمضان"><button class="proj-open" data-id="p54"><img loading="lazy" src="assets/projects/p54/001.webp" alt="مصنع بالمنطقة الصناعية بالعاشر من رمضان"><span>مصنع بالمنطقة الصناعية بالعاشر من رمضان<small>5 صورة</small></span></button></article>
-<article class="proj" data-title="تجاليد صاج معالج إلكتروستاتك وتركيبات ألومنيوم لكومبوند الخمائل بمدينة 6 أكتوبر"><button class="proj-open" data-id="p55"><img loading="lazy" src="assets/projects/p55/001.webp" alt="تجاليد صاج معالج إلكتروستاتك وتركيبات ألومنيوم لكومبوند الخمائل بمدينة 6 أكتوبر"><span>تجاليد صاج معالج إلكتروستاتك وتركيبات ألومنيوم لكومبوند الخمائل بمدينة 6 أكتوبر<small>20 صورة</small></span></button></article>
-<article class="proj" data-title="توريد وتركيب جميع أعمال الأبواب والشبابيك الألومنيوم بقطاعاتها"><button class="proj-open" data-id="p56"><img loading="lazy" src="assets/projects/p56/001.webp" alt="توريد وتركيب جميع أعمال الأبواب والشبابيك الألومنيوم بقطاعاتها"><span>توريد وتركيب جميع أعمال الأبواب والشبابيك الألومنيوم بقطاعاتها<small>12 صورة</small></span></button></article>
-<article class="proj" data-title="عمارة سكنية بالتجمع الخامس"><button class="proj-open" data-id="p57"><img loading="lazy" src="assets/projects/p57/001.webp" alt="عمارة سكنية بالتجمع الخامس"><span>عمارة سكنية بالتجمع الخامس<small>8 صورة</small></span></button></article>
-<article class="proj" data-title="كرفان W.C بحفلة كومبوند بادية بالم هيلز 6 أكتوبر"><button class="proj-open" data-id="p58"><img loading="lazy" src="assets/projects/p58/001.webp" alt="كرفان W.C بحفلة كومبوند بادية بالم هيلز 6 أكتوبر"><span>كرفان W.C بحفلة كومبوند بادية بالم هيلز 6 أكتوبر<small>8 صورة</small></span></button></article>
-<article class="proj" data-title="واجهة كلادينج إماراتي بشبرا الخيمة"><button class="proj-open" data-id="p59"><img loading="lazy" src="assets/projects/p59/001.webp" alt="واجهة كلادينج إماراتي بشبرا الخيمة"><span>واجهة كلادينج إماراتي بشبرا الخيمة<small>4 صورة</small></span></button></article>
-<article class="proj" data-title="يافطة كلادينج بسوق الرحاب فرع حامد موسى"><button class="proj-open" data-id="p60"><img loading="lazy" src="assets/projects/p60/001.webp" alt="يافطة كلادينج بسوق الرحاب فرع حامد موسى"><span>يافطة كلادينج بسوق الرحاب فرع حامد موسى<small>4 صورة</small></span></button></article>
-<article class="proj" data-title="لوجو حائط لشركة Arab Developers Holding"><button class="proj-open" data-id="p61"><img loading="lazy" src="assets/projects/p61/001.webp" alt="لوجو حائط لشركة Arab Developers Holding"><span>لوجو حائط لشركة Arab Developers Holding<small>4 صورة</small></span></button></article>
-<article class="proj" data-title="كافيه نوفيل بمدينتي"><button class="proj-open" data-id="p62"><img loading="lazy" src="assets/projects/p62/001.webp" alt="كافيه نوفيل بمدينتي"><span>كافيه نوفيل بمدينتي<small>4 صورة</small></span></button></article>
-<article class="proj" data-title="مطعم سمسم بمول تجاري في شبرا مصر"><button class="proj-open" data-id="p63"><img loading="lazy" src="assets/projects/p63/001.webp" alt="مطعم سمسم بمول تجاري في شبرا مصر"><span>مطعم سمسم بمول تجاري في شبرا مصر<small>3 صورة</small></span></button></article>
-<article class="proj" data-title="أتيليه محمد إبراهيم بشارع مصر والسودان أمام نادي مصر للبترول بحدائق القبة"><button class="proj-open" data-id="p64"><img loading="lazy" src="assets/projects/p64/001.webp" alt="أتيليه محمد إبراهيم بشارع مصر والسودان أمام نادي مصر للبترول بحدائق القبة"><span>أتيليه محمد إبراهيم بشارع مصر والسودان أمام نادي مصر للبترول بحدائق القبة<small>3 صورة</small></span></button></article>
-<article class="proj" data-title="يافطة كلادينج بالجيزة"><button class="proj-open" data-id="p65"><img loading="lazy" src="assets/projects/p65/001.webp" alt="يافطة كلادينج بالجيزة"><span>يافطة كلادينج بالجيزة<small>3 صورة</small></span></button></article>
-<article class="proj" data-title="مشروع حدائق الفسطاط بمصر القديمة"><button class="proj-open" data-id="p66"><img loading="lazy" src="assets/projects/p66/001.webp" alt="مشروع حدائق الفسطاط بمصر القديمة"><span>مشروع حدائق الفسطاط بمصر القديمة<small>3 صورة</small></span></button></article>
-<article class="proj" data-title="تريست بالعتبة شارع عبدالعزيز"><button class="proj-open" data-id="p67"><img loading="lazy" src="assets/projects/p67/001.webp" alt="تريست بالعتبة شارع عبدالعزيز"><span>تريست بالعتبة شارع عبدالعزيز<small>2 صورة</small></span></button></article>
-<article class="proj" data-title="الإسماعيلية لتجارة الموبايلات بمول شبرا كورنيش النيل"><button class="proj-open" data-id="p68"><img loading="lazy" src="assets/projects/p68/001.webp" alt="الإسماعيلية لتجارة الموبايلات بمول شبرا كورنيش النيل"><span>الإسماعيلية لتجارة الموبايلات بمول شبرا كورنيش النيل<small>2 صورة</small></span></button></article>
-<article class="proj" data-title="قاعة أفراح بالسواح"><button class="proj-open" data-id="p69"><img loading="lazy" src="assets/projects/p69/001.webp" alt="قاعة أفراح بالسواح"><span>قاعة أفراح بالسواح<small>1 صورة</small></span></button></article>
-<article class="proj" data-title="الكينج لإكسسوارات الموبايل بالعتبة"><button class="proj-open" data-id="p70"><img loading="lazy" src="assets/projects/p70/001.webp" alt="الكينج لإكسسوارات الموبايل بالعتبة"><span>الكينج لإكسسوارات الموبايل بالعتبة<small>1 صورة</small></span></button></article>
-<article class="proj" data-title="كاونتر H PRESSO بالحجاز بجانب المستشفى الوطني للعيون"><button class="proj-open" data-id="p71"><img loading="lazy" src="assets/projects/p71/001.webp" alt="كاونتر H PRESSO بالحجاز بجانب المستشفى الوطني للعيون"><span>كاونتر H PRESSO بالحجاز بجانب المستشفى الوطني للعيون<small>1 صورة</small></span></button></article>
-<article class="proj" data-title="البنك الزراعي المصري — فرع قرية القارة بمركز نجع حمادي بمحافظة قنا"><button class="proj-open" data-id="p72"><img loading="lazy" src="assets/projects/p72/001.webp" alt="البنك الزراعي المصري — فرع قرية القارة بمركز نجع حمادي بمحافظة قنا"><span>البنك الزراعي المصري — فرع قرية القارة بمركز نجع حمادي بمحافظة قنا<small>1 صورة</small></span></button></article>
-</div></div></section>
-<div id="lightbox" hidden><button id="lb-close" aria-label="إغلاق">×</button><h3 id="lb-title"></h3><div id="lb-imgs"></div>
-<a class="btn btn-primary" href="https://wa.me/201124988697" target="_blank" rel="noopener">اطلب عرض سعر على واتساب 01124988697</a></div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معمار للالمونيوم — اطلب معاينة وعرض سعر</title>
+<meta name="description" content="شبابيك وأبواب ألومنيوم، واجهات زجاجية، كلادينج وكيرتن وول. اطلب معاينة وقياس قبل عرض السعر.">
+<link rel="preconnect" href="https://memaraluminum.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:20px}
-.proj-open{width:100%;padding:0;border:0;background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;text-align:right;box-shadow:0 4px 18px rgba(0,0,0,.08);font:inherit}
-.proj-open img{width:100%;height:190px;object-fit:cover;display:block}
-.proj-open span{display:block;padding:12px 14px;font-weight:700}
-.proj-open small{display:block;color:#777;font-weight:400;margin-top:4px}
-#proj-search{width:100%;padding:13px 16px;border:1px solid #ddd;border-radius:12px;font:inherit}
-#lightbox{position:fixed;inset:0;background:rgba(10,15,25,.96);z-index:99;overflow:auto;padding:24px;color:#fff;text-align:center}
-#lb-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;max-width:1200px;margin:18px auto}
-#lb-imgs img{width:100%;border-radius:12px}
-#lb-close{position:fixed;top:14px;left:14px;font-size:30px;background:#fff;border:0;border-radius:50%;width:46px;height:46px;cursor:pointer}
-</style>
+:root{--hdrbg:#ffffff;--hdrink:#0d0d0d;--hweight:500;--btnr:999px;--bg:#ffffff;--panel:#ffffff;--ink:#0d0d0d;--muted:#555555;--acc:#111111;--acc2:#b07d45;--line:#e7dfcf;--hero-ink:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+#progress{position:fixed;top:0;right:0;height:4px;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));z-index:99;box-shadow:0 0 18px var(--acc)}
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:clip-path .9s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+#loader.done{clip-path:inset(0 0 100% 0)}
+#loader .mark{font-size:clamp(30px,8vw,54px);font-weight:700;letter-spacing:-1px;}
+#loader .mark b{color:var(--acc)}@keyframes pulse{from{opacity:.35;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+header{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px clamp(16px,4vw,44px);transition:.4s;color:var(--hdrink);background:var(--hdrbg)}
+header.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.14);padding-block:10px}
+.nav{display:flex;gap:18px;font-weight:700;font-size:15px}.nav a{opacity:.92;transition:.25s}.nav a:hover{opacity:1;color:var(--acc2)}.menu-btn{display:none;background:none;border:1.5px solid currentColor;color:inherit;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:900px){.menu-btn{display:block}.nav{position:absolute;top:calc(100% + 8px);inset-inline:14px;flex-direction:column;gap:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.25);opacity:0;transform:translateY(-12px);pointer-events:none;transition:.35s}.nav.open{opacity:1;transform:none;pointer-events:auto}.nav a{padding:13px 14px;border-radius:12px}.nav a:hover{background:var(--bg)}}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:30px}.info{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}.info h3{font-size:21px;margin-bottom:9px}.info p{color:var(--muted);line-height:1.9}.info a{display:inline-block;margin-top:14px;font-weight:700;color:var(--acc)}
+.wa-float{position:fixed;bottom:86px;left:16px;z-index:61;width:58px;height:58px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;box-shadow:0 16px 36px rgba(0,0,0,.3);}
+@media(min-width:760px){.wa-float{bottom:22px}}
+.logo{font-weight:700;font-size:22px}.logo b{color:var(--acc)}
+.call{border:1.5px solid currentColor;border-radius:999px;padding:8px 16px;font-weight:700;transition:.3s}.call:hover{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-2px)}
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;color:var(--hero-ink);isolation:isolate;overflow:hidden}
+.hero-media{position:absolute;inset:-6%;z-index:-2}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity 1.4s ease}
+.hero-media img.on{opacity:1;animation:ken 7s ease-out forwards}
+@keyframes ken{from{transform:scale(1.16) translateY(1.5%)}to{transform:scale(1.04) translateY(0)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.08) 38%,rgba(0,0,0,.78) 88%)}
+.hero-in{width:min(1180px,100%);margin:auto;padding:120px clamp(18px,5vw,48px) 46px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#4ade80;}@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(40px,9.5vw,92px);line-height:1.15;font-weight:var(--hweight);letter-spacing:-1.5px;margin:18px 0 14px;max-width:900px}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}h1 .w span{display:inline-block;transform:translateY(115%) rotate(4deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*110ms + 350ms)}
+@keyframes rise{to{transform:none}}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc2),#fff,var(--acc2));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;}
+@keyframes shine{to{background-position:-200% 0}}
+.lead{font-size:clamp(17px,2.6vw,22px);line-height:1.8;max-width:640px;color:rgba(255,255,255,.92)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{position:relative;overflow:hidden;border-radius:var(--btnr);padding:16px 28px;font-weight:700;font-size:17px;transition:transform .25s,box-shadow .25s;display:inline-block}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 14px 34px color-mix(in srgb,var(--acc) 55%,transparent)}
+.btn.primary::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);}
+@keyframes sweep{0%,55%{left:-60%}85%,100%{left:130%}}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.7);backdrop-filter:blur(6px)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:38px;max-width:680px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px);border-radius:18px;padding:16px;text-align:center;}
+.stat:nth-child(2){animation-delay:-1.6s}.stat:nth-child(3){animation-delay:-3.2s}
+@keyframes floaty{50%{transform:translateY(-7px)}}
+.stat b{font-size:clamp(26px,5vw,40px);display:block}.stat span{font-size:13px;opacity:.9}
+.scroll-hint{position:absolute;bottom:18px;left:22px;width:26px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
+.scroll-hint::after{content:"";position:absolute;top:7px;left:50%;width:5px;height:9px;margin-left:-2.5px;border-radius:4px;background:#fff;}
+@keyframes drop{60%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+section{width:min(1180px,100%);margin:auto;padding:clamp(56px,9vw,96px) clamp(18px,5vw,48px) 10px}
+.kicker{color:var(--acc);font-weight:700;letter-spacing:.5px}
+h2{font-size:clamp(30px,6vw,52px);font-weight:var(--hweight);letter-spacing:-1px;margin:8px 0 12px}
+.sub{color:var(--muted);line-height:1.9;max-width:640px;font-size:17px}
+.reveal{opacity:0;transform:translateY(44px) scale(.98);transition:opacity .8s ease var(--d,0ms),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}.finish.reveal{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px;perspective:1100px}
+.svc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;cursor:pointer;overflow:hidden;transform-style:preserve-3d;transition:box-shadow .35s,border-color .35s}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 18%,transparent),transparent 45%);opacity:0;transition:.35s}
+.svc:hover::before{opacity:1}.svc:hover{box-shadow:0 24px 50px rgba(0,0,0,.16);border-color:var(--acc)}
+.svc .num{position:absolute;top:14px;left:18px;font-weight:700;font-size:34px;color:transparent;-webkit-text-stroke:1.5px var(--acc);opacity:.55}
+.svc svg{width:44px;height:44px;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:.4s}
+.svc:hover svg{transform:translateY(-4px) rotate(-5deg) scale(1.12)}
+.svc h3{font-size:21px;margin:16px 0 8px}.svc p{color:var(--muted);line-height:1.8;font-size:15px}
+.svc .go{display:inline-block;margin-top:16px;font-weight:700;color:var(--acc)}
+.svc.picked{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.finish{margin-top:44px}.finish>h3{font-size:clamp(24px,4vw,36px);font-weight:700;margin-bottom:8px}.fgroup{margin-top:22px}.fgroup h4{font-size:18px;margin-bottom:10px;color:var(--acc)}.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{font:inherit;font-weight:700;cursor:pointer;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;transition:.25s}.chip:hover,.chip.picked{border-color:var(--acc);color:var(--acc);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.slider-wrap{margin-top:34px;position:relative}
+.slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none;cursor:grab}
+.slider::-webkit-scrollbar{display:none}.slider:active{cursor:grabbing}
+.slide{flex:0 0 min(78vw,520px);scroll-snap-align:center;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:4/3;box-shadow:0 24px 50px rgba(0,0,0,.2)}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.slide:hover img{transform:scale(1.02) rotate(.6deg)}
+.slide figcaption{position:absolute;bottom:0;inset-inline:0;padding:38px 20px 16px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:4px}.dots i{width:9px;height:9px;border-radius:99px;background:var(--line);transition:.4s}.dots i.on{width:30px;background:var(--acc)}
+.steps{margin-top:38px;position:relative;display:grid;gap:26px}
+.steps::before{content:"";position:absolute;top:8px;bottom:8px;right:23px;width:3px;background:var(--line);border-radius:3px}
+.steps .fill{position:absolute;top:8px;right:23px;width:3px;height:0;background:linear-gradient(var(--acc),var(--acc2));border-radius:3px;box-shadow:0 0 14px var(--acc)}
+.step{display:flex;gap:18px;align-items:flex-start;position:relative}
+.step .dot{flex:0 0 49px;height:49px;border-radius:50%;background:var(--panel);border:2px solid var(--acc);display:grid;place-items:center;font-weight:700;color:var(--acc);z-index:1;transition:.4s}
+.step.in .dot{background:var(--acc);color:#fff;transform:scale(1.12);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 22%,transparent)}
+.step h3{font-size:20px;margin-bottom:5px}.step p{color:var(--muted);line-height:1.85}
+.form-card{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 30px 70px rgba(0,0,0,.14);position:relative;overflow:hidden}
+.form-card::before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200% 100%;}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+label{font-weight:700;font-size:14px;display:grid;gap:7px}
+input,select,textarea{font:inherit;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);transition:.3s;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent);transform:translateY(-1px)}
+.wide{grid-column:1/-1}.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.submit{grid-column:1/-1;border:0;cursor:pointer;font:inherit}
+footer{text-align:center;color:var(--muted);padding:54px 18px 110px;line-height:2}
+.sticky{position:fixed;bottom:14px;inset-inline:14px;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:10px;transition:.45s}
+.sticky.hide{transform:translateY(120%);opacity:0;pointer-events:none}
+.sticky a{text-align:center;padding:15px;border-radius:16px;font-weight:700;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+.sticky .wa{background:#22c55e;color:#fff}.sticky .bk{background:var(--ink);color:var(--bg)}
+@media(min-width:760px){.sticky{display:none}footer{padding-bottom:54px}.steps{grid-template-columns:repeat(4,1fr)}.steps::before,.steps .fill{display:none}.step{flex-direction:column}}
+@media(max-width:560px){form{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px 6px}.scroll-hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}h1 .w span{transform:none}}
+
+/* novi-header-v5: transparent header + black side menu matching marked screenshots */
+header{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0));color:#fff;padding:16px clamp(16px,4vw,44px)}
+header.scrolled{background:rgba(10,10,10,.88);backdrop-filter:blur(14px);color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;line-height:1.05}
+.logo .mark{font-size:24px;white-space:nowrap;font-weight:700;letter-spacing:-.5px}
+.logo .mark b{color:#c99a5b}
+.logo .sub{font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.85);border-inline-start:1.5px solid rgba(255,255,255,.55);padding-inline-start:10px}
+.hdr-tools{display:flex;align-items:center;gap:12px;direction:ltr}
+.lang-pill{display:flex;align-items:center;gap:2px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:3px;background:rgba(0,0,0,.18)}
+.lang-pill button{font:inherit;font-weight:700;font-size:14px;color:#fff;background:none;border:0;cursor:pointer;padding:6px 13px;border-radius:999px;line-height:1}
+.lang-pill button.on{background:#c99a5b;color:#141414}
+.lang-pill .sep{width:1px;height:18px;background:rgba(255,255,255,.4)}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);color:#fff;display:grid;place-items:center;cursor:pointer;transition:.3s}
+.icon-btn:hover{border-color:#c99a5b;color:#c99a5b}
+.icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.burger{background:none;border:0;color:#fff;cursor:pointer;padding:10px 4px;display:grid;gap:7px}
+.burger i{display:block;width:30px;height:2px;background:#fff;border-radius:2px;transition:.35s}
+.burger i:last-child{width:20px}
+.burger:hover i{background:#c99a5b}
+.nav{display:none!important}
+.call{display:none}
+.side-menu{position:fixed;top:0;bottom:0;left:0;width:min(86vw,430px);z-index:90;background:#0a0a0a;color:#fff;transform:translateX(-105%);transition:transform .55s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column;padding:22px clamp(20px,6vw,38px) 34px;overflow-y:auto;box-shadow:30px 0 70px rgba(0,0,0,.5)}
+.side-menu.open{transform:none}
+.menu-overlay{position:fixed;inset:0;z-index:89;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.4s}
+.menu-overlay.open{opacity:1;pointer-events:auto}
+.side-top{display:flex;align-items:center;justify-content:space-between;direction:ltr;margin-bottom:26px}
+.side-close{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.3s}
+.side-close:hover{border-color:#c99a5b;color:#c99a5b;transform:rotate(90deg)}
+.side-links{display:flex;flex-direction:column}
+.side-links a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 2px;font-size:20px;font-weight:700;color:#f5f5f5;border-bottom:1px solid rgba(255,255,255,.13);transition:.25s}
+.side-links a:hover{color:#c99a5b;padding-inline-start:8px}
+.side-links a.active{color:#c99a5b}
+.side-links .chev{color:rgba(255,255,255,.55);font-size:15px;transition:.3s}
+.side-links a:hover .chev{color:#c99a5b;transform:translateY(3px)}
+.side-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:34px}
+.side-cta a{border-radius:999px;padding:15px 34px;font-weight:700;font-size:17px;transition:.3s;text-align:center}
+.side-cta .gold{background:#c99a5b;color:#141414;min-width:min(78%,300px)}
+.side-cta .gold:hover{background:#dcb07a;transform:translateY(-2px)}
+.side-cta .outline{border:1.5px solid rgba(255,255,255,.5);color:#fff;min-width:min(88%,340px)}
+.side-cta .outline:hover{border-color:#c99a5b;color:#c99a5b}
+body.menu-open{overflow:hidden}
+body.dark{--bg:#0d0d0d;--panel:#161616;--ink:#ffffff;--muted:#d8c9a8;--line:#2b2b2b}
+@media(max-width:560px){.logo .sub{display:none}.logo .mark{font-size:19px}header{gap:8px;padding-inline:14px}.hdr-tools{gap:8px}.lang-pill button{padding:6px 10px;font-size:13px}.icon-btn{width:40px;height:40px}.burger i{width:26px}}
+
+/* finish-v5: numbered finishing groups with explanation per item */
+.finish{margin-top:56px}.finish>h3{font-size:clamp(26px,5vw,40px);font-weight:500;margin-bottom:8px}
+.fgroup{margin-top:0;padding:30px 0;border-top:1px solid var(--line)}
+.fgroup-head{display:flex;gap:18px;align-items:flex-start}
+.fgroup .fnum{font-size:clamp(30px,6vw,46px);font-weight:500;color:#b07d45;line-height:1;min-width:52px}
+.fgroup h4{font-size:clamp(21px,4vw,28px);font-weight:700;margin-bottom:7px;color:var(--ink)}
+.fgroup .fdesc{color:var(--muted);line-height:1.9;max-width:720px;font-size:16px}
+.fitems{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px;margin-inline-start:70px}
+.fitem{font:inherit;text-align:start;cursor:pointer;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;transition:.25s}
+.fitem b{display:block;font-size:16px;margin-bottom:5px}
+.fitem span{color:var(--muted);font-size:14px;line-height:1.75}
+.fitem:hover,.fitem.picked{border-color:#b07d45;transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.12)}
+@media(max-width:640px){.fitems{margin-inline-start:0}.fgroup .fnum{min-width:40px}}
+
+/* i18n-v6: LTR mirroring */
+html[dir=ltr] .hdr-tools{flex-direction:row-reverse}
+html[dir=ltr] .side-menu{left:auto;right:0;transform:translateX(105%);box-shadow:-30px 0 70px rgba(0,0,0,.5)}
+html[dir=ltr] .side-menu.open{transform:none}
+html[dir=ltr] #progress{right:auto;left:0}
+html[dir=ltr] .wa-float{left:auto;right:16px}
+html[dir=ltr] .scroll-hint{left:auto;right:22px}
+html[dir=ltr] .steps::before,html[dir=ltr] .steps .fill{right:auto;left:23px}
+html[dir=ltr] .svc .num{left:auto;right:18px}
+html[dir=ltr] body{font-family:'Tajawal',system-ui,sans-serif}
+.side-menu.no-trans{transition:none!important}
+
+/* finishing-explanations-v7 */
+.fintro{color:var(--muted);line-height:1.95;max-width:780px;margin-top:12px}
+.fdetail{margin-top:0;padding:34px 0;border-top:1px solid var(--line)}
+.fdetail>h4{font-size:clamp(22px,4vw,30px);font-weight:700;margin-bottom:10px}
+.fdetail>p{color:var(--muted);line-height:1.95;max-width:820px}
+.fcheck{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
+.fcheck div,.fstage{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.fcheck b,.fstage b{display:block;margin-bottom:6px}
+.fcheck span,.fstage span{color:var(--muted);line-height:1.8;font-size:15px}
+.fstages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
+.fstage i{display:block;font-style:normal;color:#b07d45;font-size:28px;font-weight:500;margin-bottom:8px}
+.faq{margin-top:18px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 2px}
+.faq summary{cursor:pointer;font-weight:700;line-height:1.7}
+.faq p{color:var(--muted);line-height:1.9;margin-top:8px;max-width:820px}
+</style></head><body>
+<div id="progress"></div><div id="loader"><div class="mark">معمار <b>للامونيوم</b></div></div>
+<header id="hdr"><a class="logo" href="#" aria-label="معمار للالمونيوم"><span class="mark">معمار <b>للامونيوم</b></span><span class="sub">ALUMINUM &amp; FINISHING</span></a>
+<div class="hdr-tools">
+<button class="burger" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false"><i></i><i></i></button>
+<button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></button>
+<div class="lang-pill" role="group" aria-label="اللغة"><button type="button" id="langEn">EN</button><span class="sep"></span><button type="button" id="langAr" class="on" aria-current="true">ع</button></div>
+</div></header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<aside class="side-menu" id="sideMenu" aria-hidden="true" aria-label="القائمة الرئيسية">
+<div class="side-top"><button class="side-close" id="menuClose" type="button" aria-label="إغلاق القائمة">✕</button>
+<div class="lang-pill" role="group" aria-label="اللغة"><button type="button" id="langEn2">EN</button><span class="sep"></span><button type="button" id="langAr2" class="on" aria-current="true">ع</button></div></div>
+<nav class="side-links">
+<a href="#about"><span>من نحن</span><span class="chev">⌄</span></a>
+<a href="#services" class="active"><span>خدماتنا</span><span class="chev">⌄</span></a>
+<a href="#work"><span>أعمالنا</span><span class="chev">⌄</span></a>
+<a href="#awards"><span>الجوائز والشهادات</span><span class="chev">⌄</span></a>
+<a href="#jobs"><span>الوظائف</span></a>
+<a href="#contact"><span>تواصل معنا</span></a>
+</nav>
+<div class="side-cta"><a class="gold" href="#book">احجز زيارة معاينة</a>
+<a class="outline" href="https://wa.me/201124988697?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%B9%D8%B1%D8%B6%D9%8B%D8%A7%20%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA" target="_blank" rel="noopener">اطلب عرضًا للشركات</a></div>
+</aside>
+
+<div class="hero" id="hero">
+ <div class="hero-media" id="heroMedia">
+  <img class="on" fetchpriority="high" decoding="async" src="https://memaraluminum.github.io/assets/projects/p02/001.webp" alt="مول سكاي دجلة بالعاشر من رمضان من تنفيذ معمار">
+  <img data-src="https://memaraluminum.github.io/assets/projects/p01/001.webp" decoding="async" alt="من أعمال معمار للالمونيوم">
+  <img data-src="https://memaraluminum.github.io/assets/projects/p05/001.webp" decoding="async" alt="من أعمال معمار للالمونيوم">
+  <img data-src="https://memaraluminum.github.io/assets/projects/p08/001.webp" decoding="async" alt="من أعمال معمار للالمونيوم">
+ </div>
+ <div class="hero-in">
+  <span class="eyebrow"><i></i> السبت – الخميس · ٩ صباحًا – ٦ مساءً</span>
+  <h1 id="headline">واجهة وشبابيك ألومنيوم على <em>المقاس المضبوط</em></h1>
+  <p class="lead">معاينة وقياس على الطبيعة الأول، وبعدها عرض سعر مفصّل لكل بند — قبل ما تدفع جنيه في الخامة.</p>
+  <div class="cta"><a class="btn primary magnetic" href="#book">احجز زيارة معاينة</a><a class="btn ghost magnetic" href="https://wa.me/201124988697?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%B9%D8%B1%D8%B6%D9%8B%D8%A7%20%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA" target="_blank" rel="noopener">اطلب عرضًا للشركات</a>
+  <a class="btn ghost magnetic" href="https://wa.me/201124988697?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%88%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1" target="_blank" rel="noopener">واتساب مباشر</a></div>
+  <div class="stats">
+   <div class="stat"><b data-count="72">٠</b><span>مشروع موثّق بالصور</span></div>
+   <div class="stat"><b data-count="1069">٠</b><span>صورة من شغلنا</span></div>
+   <div class="stat"><b data-count="7">٠</b><span>خدمات متخصصة</span></div>
+  </div>
+ </div><div class="scroll-hint" aria-hidden="true"></div>
+</div>
+
+
+<section id="services"><p class="kicker reveal">خدماتنا</p><h2 class="reveal">سبع خدمات، شغل واحد مضبوط</h2>
+<p class="sub reveal">اختار الخدمة اللي محتاجها، وهتتعبّى لوحدها في نموذج المعاينة تحت.</p>
+<div class="grid"><article class="svc reveal" data-service="شبابيك وأبواب ألومنيوم" tabindex="0" style="--d:0ms"><span class="num">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M12 3v18 M4 12h16"/></svg><h3>شبابيك وأبواب ألومنيوم</h3><p>اضغط لاختيار الخدمة في طلب المعاينة</p><span class="go">اختر الخدمة ←</span></article><article class="svc reveal" data-service="واجهات زجاجية" tabindex="0" style="--d:90ms"><span class="num">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V5l9-2v18 M12 21V8l9 3v10"/></svg><h3>واجهات زجاجية</h3><p>اضغط لاختيار الخدمة في طلب المعاينة</p><span class="go">اختر الخدمة ←</span></article><article class="svc reveal" data-service="كلادينج" tabindex="0" style="--d:180ms"><span class="num">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M4 9h16 M4 14h16"/></svg><h3>كلادينج</h3><p>اضغط لاختيار الخدمة في طلب المعاينة</p><span class="go">اختر الخدمة ←</span></article><article class="svc reveal" data-service="كيرتن وول" tabindex="0" style="--d:270ms"><span class="num">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z M5 9h14 M5 15h14 M12 3v18"/></svg><h3>كيرتن وول</h3><p>اضغط لاختيار الخدمة في طلب المعاينة</p><span class="go">اختر الخدمة ←</span></article><article class="svc reveal" data-service="هاندريل زجاج" tabindex="0" style="--d:360ms"><span class="num">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18 M6 18V8 M12 18V8 M18 18V8 M3 8h18"/></svg><h3>هاندريل زجاج</h3><p>اضغط لاختيار الخدمة في طلب المعاينة</p><span class="go">اختر الخدمة ←</span></article><article class="svc reveal" data-service="ديكورات وتشطيبات" tabindex="0" style="--d:450ms"><span class="num">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5 5 .7-3.6 3.5.9 5.1L12 14.8 7.7 17.3l.9-5.1L5 8.7 10 8z"/></svg><h3>ديكورات وتشطيبات</h3><p>اضغط لاختيار الخدمة في طلب المعاينة</p><span class="go">اختر الخدمة ←</span></article><article class="svc reveal" data-service="أعمال إعلانات وحروف" tabindex="0" style="--d:540ms"><span class="num">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V6l7-2v16 M12 20V10l7 2v8"/></svg><h3>أعمال إعلانات وحروف</h3><p>اضغط لاختيار الخدمة في طلب المعاينة</p><span class="go">اختر الخدمة ←</span></article></div><div class="finish reveal"><h3>بنود التشطيبات</h3><p class="sub">التشطيب المضبوط بيبدأ قبل وصول الخامات: مواصفة مكتوبة، وترتيب واضح للبنود، وفحص لكل مرحلة قبل ما تتغطى باللي بعدها. اضغط أي بند وهيتعبّى في نموذج المعاينة.</p><p class="fintro">كل خامة ونظام دهان وتفصيلة سقف أو نجارة تتحدد بالاسم والدرجة في عرض سعر مفصّل لكل بند قبل بدء الشغل، وبعدها التنفيذ والفحص مرحلة مرحلة، عشان ما يبقاش فيه بند غامض أو مفاجأة في النص.</p><div class="fgroup"><div class="fgroup-head"><span class="fnum">1</span><div><h4>المباني والمحارة</h4><p class="fdesc">البداية من تعديل التقسيم وبناء الحوائط وفتح أماكن الأبواب والشبابيك بالمقاس النهائي، ثم محارة مستوية ورأسية وحماية الزوايا حتى تبقى الأركان مستقيمة وتتحمل الاستعمال.</p></div></div><div class="fitems"><button type="button" class="chip fitem" data-service="تشطيبات: هدم وإزالات"><b>هدم وإزالات</b><span>إزالة الحوائط أو التشطيبات القديمة بالترتيب الآمن، مع حماية الأجزاء الباقية وترحيل المخلفات قبل بدء البنود الجديدة.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: مباني جديدة"><b>مباني جديدة</b><span>بناء الحوائط والقواطيع الجديدة على المحاور والمقاسات المعتمدة، مع مراجعة الاستقامة والرأسية قبل المحارة.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: فتحات"><b>فتحات</b><span>تجهيز فتحات الأبواب والشبابيك بالمقاس النهائي وترك الخلوص اللازم للتركيب والتشطيب حول الحلق.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: محارة"><b>محارة</b><span>محارة مستوية ورأسية بزوايا مضبوطة، تجهّز الحائط للدهان أو التجليد من غير موجات أو فروق ظاهرة.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: حماية الزوايا"><b>حماية الزوايا</b><span>حماية أركان الحوائط حتى تحافظ على استقامتها وتقل فرص كسرها أو تآكلها مع الاستعمال اليومي.</span></button></div></div><div class="fgroup"><div class="fgroup-head"><span class="fnum">2</span><div><h4>تأسيس الكهروميكانيكال</h4><p class="fdesc">مواسير الكهرباء والسباكة ونحاس التكييف وتمديدات التيار الخفيف تُضبط أماكنها وتُفحص قبل تغطيتها بالمحارة أو الأسقف، حتى لا نحتاج تكسيرًا بعد انتهاء التشطيب.</p></div></div><div class="fitems"><button type="button" class="chip fitem" data-service="تشطيبات: تأسيس كهرباء"><b>تأسيس كهرباء</b><span>تحديد أماكن العلب والمواسير والأسلاك ومساراتها قبل المحارة، وفحصها قبل إغلاق الحوائط.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: تأسيس سباكة"><b>تأسيس سباكة</b><span>تمديد مواسير التغذية والصرف بميول صحيحة واختبارها قبل التغطية، حتى لا تظهر مشكلة بعد تركيب البلاط.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: نحاس التكييف"><b>نحاس التكييف</b><span>تمديد نحاس التكييف وعزله وتجهيز مساراته قبل إغلاق الحوائط والأسقف، مع ترك أماكن الصيانة واضحة.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: تيار خفيف"><b>تيار خفيف</b><span>تمديدات الإنترنت والكاميرات والدش داخل مواسير مخصصة، لتكون جاهزة من غير أسلاك ظاهرة بعد التشطيب.</span></button></div></div><div class="fgroup"><div class="fgroup-head"><span class="fnum">3</span><div><h4>العزل وطبقات التسوية</h4><p class="fdesc">الحمامات والمطابخ والتراسات والأسطح تُعزل وتُختبر قبل تركيب أي بلاط فوقها، وتُضبط طبقات التسوية على المنسوب النهائي للأرضية من البداية.</p></div></div><div class="fitems"><button type="button" class="chip fitem" data-service="تشطيبات: عزل الحمامات"><b>عزل الحمامات</b><span>عزل أرضية الحمام والأجزاء الرطبة من حوائطه قبل البلاط، مع معالجة الزوايا ومواضع الصرف.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: عزل المطابخ"><b>عزل المطابخ</b><span>عزل منطقة المطبخ المعرضة للمية قبل الأرضيات ووحدات المطبخ، خصوصًا حول الحوض والصرف.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: عزل التراسات"><b>عزل التراسات</b><span>عزل التراس مع ضبط ميول التصريف نحو الصرف، حتى لا تقف المية على الأرضية أو تتسرب للحوائط.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: عزل الأسطح"><b>عزل الأسطح</b><span>عزل السطح ضد المية، ومعالجة الفواصل والزوايا ومواضع الصرف قبل طبقة التشطيب النهائية.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: اختبار العزل"><b>اختبار العزل</b><span>اختبار العزل بالماء ومراجعة أي تسريب أو ضعف قبل تغطيته بالبلاط أو طبقات التسوية.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: طبقات التسوية"><b>طبقات التسوية</b><span>ضبط مناسيب الأرضيات وميول الأماكن الرطبة قبل تركيب الرخام أو البورسلين أو الخشب.</span></button></div></div><div class="fgroup"><div class="fgroup-head"><span class="fnum">4</span><div><h4>الرخام والبورسلين والخشب</h4><p class="fdesc">نختار البلاطات من نفس التشغيلة ونفرشها على الأرض قبل التركيب لمراجعة العروق ودرجة اللون واتجاه القطع وخطوط الفواصل، فلا تُترك هذه القرارات للحظة التركيب.</p></div></div><div class="fitems"><button type="button" class="chip fitem" data-service="تشطيبات: رخام"><b>رخام</b><span>اختيار الرخام من تشغيلة واحدة قدر الإمكان، وفرشه قبل التركيب لضبط العروق واللون والفواصل والمنسوب.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: بورسلين"><b>بورسلين</b><span>تركيب البورسلين على منسوب وميول مضبوطة، بفواصل منتظمة وتقطيع نظيف عند الأركان ومواضع الصرف.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: أرضيات خشب"><b>أرضيات خشب</b><span>تركيب الأرضيات الخشبية على قاعدة مستوية وجافة، مع فواصل تمدد ونهايات مضبوطة عند الأبواب والحوائط.</span></button></div></div><div class="fgroup"><div class="fgroup-head"><span class="fnum">5</span><div><h4>أسقف الجبس بورد</h4><p class="fdesc">أسقف جبس بورد على هياكل معدنية، مع كرانيش للإضاءة المخفية وجيوب للستائر وأجزاء ساقطة تمرر مسارات التكييف وتخفيها عن العين.</p></div></div><div class="fitems"><button type="button" class="chip fitem" data-service="تشطيبات: أسقف جبس بورد"><b>أسقف جبس بورد</b><span>تنفيذ السقف على هيكل معدني ثابت، مع توزيع فتحات الإضاءة والتكييف والخدمات قبل إغلاق الألواح.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: كرانيش إضاءة مخفية"><b>كرانيش إضاءة مخفية</b><span>كرانيش مصممة لإخفاء مصدر الإضاءة وتوزيع نور غير مباشر وهادئ على السقف والحائط.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: جيوب ستائر"><b>جيوب ستائر</b><span>جيوب داخل السقف تخفي مسارات الستائر وتترك الواجهة نظيفة من غير مواسير ظاهرة.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: أسقف ساقطة لمسارات التكييف"><b>أسقف ساقطة لمسارات التكييف</b><span>أجزاء ساقطة من السقف تمرر دكتات ومواسير التكييف وتخفيها، مع مراعاة الارتفاع وفتحات الصيانة.</span></button></div></div><div class="fgroup"><div class="fgroup-head"><span class="fnum">6</span><div><h4>الدهانات وتشطيبات الحوائط</h4><p class="fdesc">نظام دهان متكامل من تجهيز السطح حتى الوجه الأخير، وورق حائط ودهانات ديكورية وتجاليد حجر أو خشب، على أن تُعتمد الدرجة والخامة على عينة قبل التنفيذ.</p></div></div><div class="fitems"><button type="button" class="chip fitem" data-service="تشطيبات: دهانات"><b>دهانات</b><span>تجهيز السطح ومعالجة العيوب ثم تنفيذ طبقات الدهان حتى الوجه الأخير، وترك الوجه النهائي بعد انتهاء الأعمال المتربة.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: ورق حائط"><b>ورق حائط</b><span>تركيب ورق الحائط على سطح مجهز، بفواصل غير ظاهرة واستمرارية في النقشة عند التقاء الشرائح.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: دهانات ديكورية"><b>دهانات ديكورية</b><span>تنفيذ التأثير الديكوري بعد اعتماد عينة حقيقية للدرجة والملمس، حتى لا تختلف النتيجة على الحائط كله.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: تجاليد حجر"><b>تجاليد حجر</b><span>تجليد الحوائط بالحجر بتثبيت مناسب لوزنه، وفواصل منتظمة وتشطيب نظيف عند الأركان والنهايات.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: تجاليد خشب"><b>تجاليد خشب</b><span>تجليد الحوائط بالخشب أو بدائله المناسبة، مع ضبط اتجاه الألواح والفواصل ومواضع الكهرباء.</span></button></div></div><div class="fgroup"><div class="fgroup-head"><span class="fnum">7</span><div><h4>الأبواب والنجارة والتركيبات</h4><p class="fdesc">في المرحلة الأخيرة تُركّب الأبواب والدواليب والمطابخ والأدوات الصحية والإكسسوارات الكهربائية وفق المقاسات والرسومات المعتمدة، ثم تُضبط وتُجرّب قبل التسليم.</p></div></div><div class="fitems"><button type="button" class="chip fitem" data-service="تشطيبات: أبواب"><b>أبواب</b><span>تركيب الأبواب وضبط الحلق والمفصلات والكوالين، والتأكد من الفتح والقفل والخلوص قبل التسليم.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: دواليب"><b>دواليب</b><span>دواليب مصممة على مقاس المكان، بتقسيم داخلي عملي وضلف وأدراج مضبوطة الحركة.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: مطابخ"><b>مطابخ</b><span>تركيب وحدات المطبخ على مناسيب صحيحة، وضبط الضلف والأدراج ومواضع الحوض والأجهزة والخدمات.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: أدوات صحية"><b>أدوات صحية</b><span>تركيب الأدوات الصحية والخلاطات واختبار التغذية والصرف والتسريب قبل التسليم.</span></button><button type="button" class="chip fitem" data-service="تشطيبات: إكسسوارات كهربائية"><b>إكسسوارات كهربائية</b><span>تركيب المفاتيح والبرايز والإكسسوارات الكهربائية وتجربة كل نقطة قبل التسليم.</span></button></div></div>
+<div class="fdetail"><h4>مستويات التشطيب</h4><p>في مصر تتدرج المسميات من لوكس إلى سوبر لوكس ثم ألترا سوبر لوكس وهاي إند، وغالبًا تعكس كمية الرخام الطبيعي وتفاصيل الجبس والنجارة الخاصة داخل الوحدة. هذه المسميات اختصار وليست مواصفة موحدة، لذلك نحوّل المستوى الذي تختاره إلى خامات ودرجات محددة بالاسم داخل عرض السعر المفصّل، ويمكن توزيع الميزانية بذكاء: خامة أعلى في الاستقبال، وخامة عملية في الأماكن الخدمية.</p></div>
+<div class="fdetail"><h4>فحوصات قبل التغطية</h4><p>جودة التشطيب تظهر بعد الاستعمال، حين تتبقع خامة ضعيفة المعالجة أو يتشقق دهان ضعيف عند الأركان. الفحص الموثق قبل تغطية كل مرحلة هو ما يقلل هذه المشكلات من الأساس.</p><div class="fcheck">
+<div><b>اعتماد العينات والرسومات</b><span>اعتماد العينات والرسومات التنفيذية كتابةً قبل توريد الخامات أو بدء التصنيع.</span></div>
+<div><b>اختبار الأماكن الرطبة</b><span>اختبار العزل في الحمامات والمطابخ والتراسات قبل تركيب أول بلاطة فوقه.</span></div>
+<div><b>فحص التأسيسات</b><span>تصوير وفحص تأسيسات الكهرباء والسباكة والتكييف والتيار الخفيف قبل إغلاقها.</span></div>
+<div><b>مراجعة المناسيب والاستقامة</b><span>مراجعة المناسيب والرأسية وتطابق الفواصل في كل مرحلة قبل الانتقال للي بعدها.</span></div>
+<div><b>قائمة ملاحظات مكتوبة</b><span>حصر الملاحظات كتابةً وإغلاقها وإعادة فحصها قبل التسليم النهائي.</span></div>
+</div></div>
+<div class="fdetail"><h4>مراحل تنفيذ التشطيب</h4><div class="fstages">
+<div class="fstage"><i>1</i><b>المعاينة والتصميم وعرض السعر المفصّل</b><span>رفع الوضع القائم ومراجعة المخطط والاختيارات والرسومات التنفيذية، ثم عرض سعر لكل بند تعتمده قبل توريد الخامات.</span></div>
+<div class="fstage"><i>2</i><b>الهدم والمباني وتأسيس الكهروميكانيكال</b><span>الإزالات والمباني الجديدة ومواسير الكهرباء والسباكة ونحاس التكييف وتمديدات التيار الخفيف، وتُفحص كلها قبل تغطيتها.</span></div>
+<div class="fstage"><i>3</i><b>المحارة والعزل والأسقف</b><span>محارة مستوية وعزل مُختبَر، ثم أسقف الجبس بورد مع توزيع فتحات الإضاءة والتكييف من البداية.</span></div>
+<div class="fstage"><i>4</i><b>الرخام والأرضيات وأوجه الدهان الأولى</b><span>تركيب الرخام والبورسلين والأرضيات وفق الفرش المعتمد، وتنفيذ أوجه الدهان الأولى أثناء تجهيز النجارة.</span></div>
+<div class="fstage"><i>5</i><b>النجارة والتركيبات والوجه الأخير</b><span>تركيب الأبواب والمطابخ والدواليب والتركيبات، ثم الوجه الأخير للدهان بعد انتهاء الأعمال المتربة.</span></div>
+<div class="fstage"><i>6</i><b>حصر الملاحظات والتسليم</b><span>معاينة مشتركة مقابل الرسومات والمواصفات، وإغلاق الملاحظات، وتنظيف شامل، وتسليم المستندات المتفق عليها.</span></div>
+</div><p>المدة الفعلية تتحدد بعد المعاينة حسب المساحة وحالة البداية وحجم البنود، والخامات أو النجارة التي تحتاج تصنيعًا تُطلب فور اعتماد اختياراتها.</p></div>
+<div class="fdetail"><h4>إيه اللي بيحرّك تكلفة التشطيب؟</h4><div class="fcheck">
+<div><b>حالة البداية</b><span>وحدة على الطوب أو نص تشطيب أو وحدة مشطبة يُعاد تطويرها؛ كل حالة لها بنود مختلفة.</span></div>
+<div><b>الرخام والأرضيات</b><span>الرخام الطبيعي والمستورد من أسرع البنود تأثيرًا في الميزانية، ويتوقف على النوع والكمية والتشغيلة.</span></div>
+<div><b>حجم النجارة</b><span>المطابخ وغرف الملابس والدواليب والأبواب والتجاليد الخشبية تغيّر التكلفة بحسب المقاسات والخامات.</span></div>
+<div><b>الأسقف والإضاءة والكهروميكانيكال</b><span>تفاصيل الأسقف والإضاءة وتحديثات التكييف المخفي والكهرباء والسباكة تدخل في حساب كل بند.</span></div>
+</div><p>سعر المتر وحده لا يعني شيئًا قبل كتابة المواصفة التي خلفه. بعد المعاينة تستلم عرضًا مفصّلًا يحمل كل بند كميته وخامته وسعره، فتقدر تعدّل بندًا بعينه بدل التفاوض على مبلغ إجمالي غامض.</p></div>
+<div class="fdetail"><h4>أسئلة عن التشطيب</h4><div class="faq">
+<details><summary>كيف تُحسب تكلفة التشطيب وسعر المتر؟</summary><p>تعتمد التكلفة على مستوى التشطيب وحالة الوحدة ومواصفات الرخام والنجارة والتكييف أكثر من المساحة وحدها. بعد المعاينة نجهز عرضًا مفصّلًا لكل بند، فتعدّل البنود بدل التفاوض على مبلغ إجمالي واحد.</p></details>
+<details><summary>ما الفرق بين السوبر لوكس والألترا سوبر لوكس؟</summary><p>الفرق غالبًا في نسبة الرخام الطبيعي وتفاصيل الجبس والنجارة الخاصة والتركيبات الأعلى. ولأن المسميات غير موحدة، نحدد كل مستوى بخامات ودرجات مكتوبة بالاسم في عرض السعر.</p></details>
+<details><summary>كم تستغرق مدة التشطيب؟</summary><p>تتوقف المدة على المساحة وحالة البداية وحجم البنود ومواعيد توريد الخامات والنجارة. بعد المعاينة واعتماد النطاق نحدد برنامجًا زمنيًا واضحًا قبل بدء الشغل.</p></details>
+<details><summary>هل تشطبون وحدات نص التشطيب أم الوحدات على الطوب فقط؟</summary><p>الاثنتين. في وحدات نص التشطيب نعاين ما تم تنفيذه، ونبقي ما يصلح، ونسعّر فقط الأعمال المطلوبة في بنود منفصلة حتى لا تدفع مرتين.</p></details>
+<details><summary>هل يمكن تنفيذ تصميم أعده مصمم آخر؟</summary><p>نعم، نراجع الرسومات ونوضح ما ينقصها، ونجهز الرسومات التنفيذية اللازمة في الموقع، ثم نسعّر الأعمال بندًا بندًا.</p></details>
+<details><summary>هل يمكنني توريد بعض الخامات بنفسي؟</summary><p>في أحيان كثيرة نعم. نتفق مسبقًا على البنود التي ستوردها ومواصفاتها ومواعيد توريدها، حتى يبقى عرض السعر والبرنامج والمسؤوليات واضحة.</p></details>
+<details><summary>ما الضمان على أعمال التشطيب؟</summary><p>ضمان التنفيذ يكون وفق الشروط المكتوبة في العقد، والخامات المركبة تحمل ضمانات مصنّعيها التي تُسلّم مع المستندات. اطلب الصيغة الدقيقة قبل التوقيع.</p></details>
+</div></div>
+</div></section>
+
+<section id="work"><p class="kicker reveal">من مشاريعنا</p><h2 class="reveal">شغل حقيقي، بصور حقيقية</h2>
+<p class="sub reveal">اسحب يمين وشمال وشوف نماذج من تنفيذنا على الطبيعة.</p>
+<div class="slider-wrap reveal"><div class="slider" id="slider"><figure class="slide"><img src="https://memaraluminum.github.io/assets/projects/p01/001.webp" alt="من أعمال معمار للالمونيوم" loading="lazy" decoding="async"><figcaption>من مشاريعنا المنفذة</figcaption></figure><figure class="slide"><img src="https://memaraluminum.github.io/assets/projects/p03/001.webp" alt="من أعمال معمار للالمونيوم" loading="lazy" decoding="async"><figcaption>من مشاريعنا المنفذة</figcaption></figure><figure class="slide"><img src="https://memaraluminum.github.io/assets/projects/p04/001.webp" alt="من أعمال معمار للالمونيوم" loading="lazy" decoding="async"><figcaption>من مشاريعنا المنفذة</figcaption></figure><figure class="slide"><img src="https://memaraluminum.github.io/assets/projects/p05/001.webp" alt="من أعمال معمار للالمونيوم" loading="lazy" decoding="async"><figcaption>من مشاريعنا المنفذة</figcaption></figure><figure class="slide"><img src="https://memaraluminum.github.io/assets/projects/p06/001.webp" alt="من أعمال معمار للالمونيوم" loading="lazy" decoding="async"><figcaption>من مشاريعنا المنفذة</figcaption></figure><figure class="slide"><img src="https://memaraluminum.github.io/assets/projects/p07/001.webp" alt="من أعمال معمار للالمونيوم" loading="lazy" decoding="async"><figcaption>من مشاريعنا المنفذة</figcaption></figure><figure class="slide"><img src="https://memaraluminum.github.io/assets/projects/p08/001.webp" alt="من أعمال معمار للالمونيوم" loading="lazy" decoding="async"><figcaption>من مشاريعنا المنفذة</figcaption></figure><figure class="slide"><img src="https://memaraluminum.github.io/assets/projects/p02/001.webp" alt="من أعمال معمار للالمونيوم" loading="lazy" decoding="async"><figcaption>من مشاريعنا المنفذة</figcaption></figure></div><div class="dots" id="dots"></div></div></section>
+
+<section><p class="kicker reveal">بنشتغل إزاي</p><h2 class="reveal">أربع خطوات من الطلب للتسليم</h2>
+<div class="steps" id="steps"><div class="fill" id="stepsFill"></div>
+ <div class="step reveal"><span class="dot">١</span><div><h3>الطلب</h3><p>ابعت الخدمة ومكان الشغل على النموذج أو واتساب.</p></div></div>
+ <div class="step reveal" style="--d:120ms"><span class="dot">٢</span><div><h3>المعاينة والقياس</h3><p>نيجي نقيس على الطبيعة ونشوف المكان بنفسنا.</p></div></div>
+ <div class="step reveal" style="--d:240ms"><span class="dot">٣</span><div><h3>عرض سعر لكل بند</h3><p>سعر مفصّل بند بند، من غير مفاجآت بعدين.</p></div></div>
+ <div class="step reveal" style="--d:360ms"><span class="dot">٤</span><div><h3>التصنيع والتركيب</h3><p>نصنّع ونركّب ونسلمك الشغل جاهز.</p></div></div>
+</div></section>
+
+<section id="about"><p class="kicker reveal">من نحن</p><h2 class="reveal">معمار للالمونيوم والتشطيبات</h2>
+<p class="sub reveal">بنشتغل في الألومنيوم والواجهات والتشطيبات، ومعاينة وقياس على الطبيعة قبل عرض سعر مفصّل لكل بند.</p>
+<div class="info-grid">
+ <div class="info reveal" id="awards"><h3>الجوائز والشهادات</h3><p>شغلنا موثّق بالصور: ٧٢ مشروعًا و١٠٦٩ صورة من تنفيذنا، وتقدر تشوف نماذج حقيقية في قسم أعمالنا.</p><a href="#work">شوف أعمالنا ←</a></div>
+ <div class="info reveal" id="jobs" style="--d:120ms"><h3>الوظائف</h3><p>لو بتشتغل في الألومنيوم أو التشطيبات وعاوز تنضم لفريقنا، ابعتلنا خبرتك على واتساب.</p><a href="https://wa.me/201124988697?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%88%D8%B8%D8%A7%D8%A6%D9%81" target="_blank" rel="noopener">اسأل عن الوظائف ←</a></div>
+ <div class="info reveal" style="--d:240ms"><h3>تواصل معنا</h3><p>الخصوص، القليوبية · السبت – الخميس ٩–٦ · الجمعة إجازة.</p><a href="#book">احجز زيارة معاينة ←</a></div>
+</div></section>
+
+<section id="book"><p class="kicker reveal">اطلب معاينة</p><h2 class="reveal">سيب بياناتك، وهنكلمك</h2>
+<div class="form-card reveal" id="formCard">
+ <form id="bookForm" novalidate>
+  <label>الاسم<input id="fName" autocomplete="name" placeholder="اسمك الكريم"></label>
+  <label>رقم الموبايل<input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+  <label>الخدمة<select id="fService"><option>شبابيك وأبواب ألومنيوم</option><option>واجهات زجاجية</option><option>كلادينج</option><option>كيرتن وول</option><option>هاندريل زجاج</option><option>ديكورات وتشطيبات</option><option>أعمال إعلانات وحروف</option><optgroup label="بنود التشطيبات"><option>تشطيبات: هدم وإزالات</option><option>تشطيبات: مباني جديدة</option><option>تشطيبات: فتحات</option><option>تشطيبات: محارة</option><option>تشطيبات: حماية الزوايا</option><option>تشطيبات: تأسيس كهرباء</option><option>تشطيبات: تأسيس سباكة</option><option>تشطيبات: نحاس التكييف</option><option>تشطيبات: تيار خفيف</option><option>تشطيبات: عزل الحمامات</option><option>تشطيبات: عزل المطابخ</option><option>تشطيبات: عزل التراسات</option><option>تشطيبات: عزل الأسطح</option><option>تشطيبات: اختبار العزل</option><option>تشطيبات: طبقات التسوية</option><option>تشطيبات: رخام</option><option>تشطيبات: بورسلين</option><option>تشطيبات: أرضيات خشب</option><option>تشطيبات: أسقف جبس بورد</option><option>تشطيبات: كرانيش إضاءة مخفية</option><option>تشطيبات: جيوب ستائر</option><option>تشطيبات: أسقف ساقطة لمسارات التكييف</option><option>تشطيبات: دهانات</option><option>تشطيبات: ورق حائط</option><option>تشطيبات: دهانات ديكورية</option><option>تشطيبات: تجاليد حجر</option><option>تشطيبات: تجاليد خشب</option><option>تشطيبات: أبواب</option><option>تشطيبات: دواليب</option><option>تشطيبات: مطابخ</option><option>تشطيبات: أدوات صحية</option><option>تشطيبات: إكسسوارات كهربائية</option></optgroup></select></label>
+  <label>مكان الشغل<input id="fPlace" placeholder="المدينة / المنطقة"></label>
+  <label class="wide">تفاصيل الشغل (اختياري)<textarea id="fNotes" rows="3" placeholder="المقاسات التقريبية أو أي تفاصيل تانية"></textarea></label>
+  <button class="btn primary submit" type="submit">ابعت طلب المعاينة واتساب</button>
+ </form>
+</div></section>
+
+<footer id="contact"><b>معمار للالمونيوم</b><br>الخصوص، القليوبية · السبت – الخميس ٩–٦ · الجمعة إجازة<br><a href="tel:+201124988697" dir="ltr">01124988697</a></footer>
+<div class="sticky" id="sticky"><a class="bk" href="#book">اطلب معاينة</a><a class="wa" href="https://wa.me/201124988697" target="_blank" rel="noopener">واتساب</a></div>
+
+<a class="wa-float" href="https://wa.me/201124988697" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>
 <script>
-let PROJ=null;
-async function loadProj(){if(!PROJ)PROJ=await(await fetch('projects.json')).json();return PROJ}
-document.querySelectorAll('.proj-open').forEach(b=>b.onclick=async()=>{const ps=await loadProj();const p=ps.find(x=>x.id===b.dataset.id);
-document.getElementById('lb-title').textContent=p.title;
-document.getElementById('lb-imgs').innerHTML=p.images.map(s=>`<img loading="lazy" src="${s}" alt="${p.title}">`).join('');
-document.getElementById('lightbox').hidden=false;document.body.style.overflow='hidden'});
-document.getElementById('lb-close').onclick=()=>{document.getElementById('lightbox').hidden=true;document.body.style.overflow=''};
-document.getElementById('proj-search').oninput=e=>{const q=e.target.value.trim();
-document.querySelectorAll('.proj').forEach(c=>c.style.display=c.dataset.title.includes(q)?'':'none')};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* split headline into animated words */
+(()=>{const h=$('#headline');let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.style.setProperty('--i',i++);s.textContent=t;w.append(s);f.append(w)});c.replaceWith(f)}else walk(c)})};walk(h)})();
+/* side menu (novi style) */
+const sideMenu=$('#sideMenu'),overlay=$('#menuOverlay'),menuBtn=$('#menuBtn');
+const setMenu=open=>{sideMenu.classList.toggle('open',open);overlay.classList.toggle('open',open);
+ document.body.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-expanded',open);
+ sideMenu.setAttribute('aria-hidden',!open)};
+menuBtn.addEventListener('click',()=>setMenu(true));
+$('#menuClose').addEventListener('click',()=>setMenu(false));
+overlay.addEventListener('click',()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+$$('.side-links a,.side-cta a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+/* language pill: real AR/EN toggle in i18n-v6 script below */
+/* night mode toggle */
+$('#themeBtn').addEventListener('click',()=>document.body.classList.toggle('dark'));
+/* loader curtain */
+addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('done'),450));
+setTimeout(()=>$('#loader').classList.add('done'),2600);
+/* header + progress + parallax on scroll */
+const hdr=$('#hdr'),prog=$('#progress'),media=$('#heroMedia');
+addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>40);
+ const max=document.documentElement.scrollHeight-innerHeight;prog.style.width=(max?y/max*100:0)+'%';
+ if(!reduced&&y<innerHeight)media.style.transform=`translateY(${y*.28}px)`;
+ const steps=$('#steps'),r=steps.getBoundingClientRect(),fill=$('#stepsFill');
+ const p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));fill.style.height=(p*100)+'%';
+},{passive:true});
+/* hero slideshow */
+(()=>{const imgs=$$('#heroMedia img');let i=0;const load=im=>{if(im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}};const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));addEventListener('load',()=>idle(()=>imgs.forEach(load),{timeout:3000}));if(reduced)return;setInterval(()=>{imgs[i].classList.remove('on');i=(i+1)%imgs.length;load(imgs[i]);imgs[i].classList.add('on')},5200)})();
+/* hero mouse parallax */
+if(matchMedia('(pointer:fine)').matches&&!reduced){$('#hero').addEventListener('pointermove',e=>{
+ const x=(e.clientX/innerWidth-.5)*18,y=(e.clientY/innerHeight-.5)*12;
+ media.style.translate=`${-x}px ${-y}px`})}
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
+$$('.reveal').forEach(el=>io.observe(el));
+const revealVisible=()=>$$('.reveal:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')});addEventListener('scroll',revealVisible,{passive:true});addEventListener('load',revealVisible);setTimeout(revealVisible,600);
+/* animated counters */
+const fmt=n=>n.toLocaleString(document.documentElement.lang==='en'?'en-US':'ar-EG');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+ const end=+e.target.dataset.count,t0=performance.now();
+ const tick=t=>{const p=Math.min(1,(t-t0)/1700),ease=1-Math.pow(1-p,4);e.target.textContent=fmt(Math.round(end*ease));if(p<1)requestAnimationFrame(tick)};
+ reduced?e.target.textContent=fmt(end):requestAnimationFrame(tick)}),{threshold:.5});
+$$('[data-count]').forEach(el=>cio.observe(el));
+/* service cards: tilt + glow + pick */
+$$('.svc').forEach(card=>{
+ card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  card.style.setProperty('--mx',x*100+'%');card.style.setProperty('--my',y*100+'%');
+  if(matchMedia('(pointer:fine)').matches&&!reduced)card.style.transform=`rotateX(${(0.5-y)*9}deg) rotateY(${(x-0.5)*11}deg) translateY(-5px)`});
+ card.addEventListener('pointerleave',()=>card.style.transform='');
+ const pick=()=>{$$('.svc').forEach(c=>c.classList.remove('picked'));card.classList.add('picked');
+  $('#fService').value=card.dataset.service;$('#book').scrollIntoView({behavior:reduced?'auto':'smooth'})};
+ card.addEventListener('click',pick);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
+/* finishing chips: pick */
+$$('.chip').forEach(chip=>chip.addEventListener('click',()=>{$$('.chip').forEach(c=>c.classList.remove('picked'));chip.classList.add('picked');$('#fService').value=chip.dataset.service;$('#book').scrollIntoView({behavior:reduced?'auto':'smooth'})}));
+/* projects slider: dots + autoplay + drag */
+(()=>{const sl=$('#slider'),dots=$('#dots'),slides=$$('.slide');
+ slides.forEach((_,i)=>{const d=document.createElement('i');if(!i)d.className='on';dots.append(d)});
+ const idx=()=>Math.round(sl.scrollLeft/(slides[0].offsetWidth+16));
+ sl.addEventListener('scroll',()=>{const i=Math.min(slides.length-1,Math.abs(idx()));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
+ let down=false,sx=0,sl0=0;sl.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl0=sl.scrollLeft});
+ addEventListener('pointermove',e=>{if(down)sl.scrollLeft=sl0-(e.clientX-sx)});addEventListener('pointerup',()=>down=false);
+ if(!reduced)setInterval(()=>{if(document.hidden||down)return;const w=slides[0].offsetWidth+16;
+  sl.scrollBy({left:sl.scrollLeft<-(sl.scrollWidth-sl.clientWidth-w)?sl.scrollWidth:-w,behavior:'smooth'})},4200)})();
+/* magnetic buttons */
+if(matchMedia('(pointer:fine)').matches&&!reduced)$$('.magnetic').forEach(b=>{
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+  b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.16}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
+ b.addEventListener('pointerleave',()=>b.style.transform='')});
+/* hide sticky CTA while form visible */
+new IntersectionObserver(es=>es.forEach(e=>$('#sticky').classList.toggle('hide',e.isIntersecting)),{threshold:.18}).observe($('#formCard'));
+/* form -> WhatsApp */
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();
+ const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),svc=$('#fService').value,
+       place=$('#fPlace').value.trim(),notes=$('#fNotes').value.trim();
+ let ok=true;[['#fName',name.length>=2],['#fPhone',/^01\d{9}$/.test(phone.replace(/\s/g,''))],['#fPlace',place.length>=2]]
+ .forEach(([s,valid])=>{const el=$(s);el.style.borderColor=valid?'':'#ef4444';
+  if(!valid){ok=false;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}});
+ if(!ok)return;
+ const en=document.documentElement.lang==='en';
+ const msg=en?`Hello, I am ${name}.\nI would like a site visit and quote for: ${window.__t?window.__t(svc):svc}\nJob location: ${place}\nMy number: ${phone}`+(notes?`\nDetails: ${notes}`:'')
+ :`السلام عليكم، أنا ${name}.\nعاوز معاينة وعرض سعر لخدمة: ${svc}\nمكان الشغل: ${place}\nرقمي: ${phone}`+(notes?`\nتفاصيل: ${notes}`:'');
+ open('https://wa.me/201124988697?text='+encodeURIComponent(msg),'_blank')});
 </script>
-<a href="https://wa.me/201124988697" target="_blank" rel="noopener" style="position:fixed;bottom:18px;left:18px;z-index:98;background:#25d366;color:#fff;padding:13px 18px;border-radius:30px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)">واتساب 01124988697</a></body>
-</html>
+<script>
+/* i18n-v6: real AR/EN toggle */
+const I18N = {"معمار": "Memar", "للامونيوم": "Aluminum", "ع": "ع", "من نحن": "About Us", "خدماتنا": "Our Services", "أعمالنا": "Our Work", "الجوائز والشهادات": "Awards & Certificates", "الوظائف": "Careers", "تواصل معنا": "Contact Us", "احجز زيارة معاينة": "Book a Site Visit", "اطلب عرضًا للشركات": "Request a Corporate Quote", "السبت – الخميس · ٩ صباحًا – ٦ مساءً": "Sat – Thu · 9 AM – 6 PM", "معاينة وقياس على الطبيعة الأول، وبعدها عرض سعر مفصّل لكل بند — قبل ما تدفع جنيه في الخامة.": "We inspect and measure on site first, then give you an itemised quote — before you spend a pound on materials.", "واتساب مباشر": "WhatsApp Us", "٠": "0", "مشروع موثّق بالصور": "Projects documented in photos", "صورة من شغلنا": "Photos of our work", "خدمات متخصصة": "Specialised services", "شبابيك وأبواب ألومنيوم ✦ واجهات زجاجية ✦ كلادينج ✦ كيرتن وول ✦ هاندريل زجاج ✦ ديكورات وتشطيبات ✦ أعمال إعلانات وحروف ✦": "Aluminum Windows & Doors ✦ Glass Facades ✦ Cladding ✦ Curtain Walls ✦ Glass Handrails ✦ Decor & Finishing ✦ Signage & Letters ✦", "سبع خدمات، شغل واحد مضبوط": "Seven services, one standard of work", "اختار الخدمة اللي محتاجها، وهتتعبّى لوحدها في نموذج المعاينة تحت.": "Pick the service you need and it fills itself into the visit form below.", "شبابيك وأبواب ألومنيوم": "Aluminum Windows & Doors", "واجهات زجاجية": "Glass Facades", "كلادينج": "Cladding", "كيرتن وول": "Curtain Walls", "هاندريل زجاج": "Glass Handrails", "ديكورات وتشطيبات": "Decor & Finishing", "أعمال إعلانات وحروف": "Signage & Letters", "اضغط لاختيار الخدمة في طلب المعاينة": "Tap to select this service in your visit request", "اختر الخدمة ←": "Select service →", "بنود التشطيبات": "Finishing Items", "التشطيب المضبوط بيبدأ قبل وصول الخامات: مواصفة مكتوبة، وترتيب واضح للبنود، وفحص لكل مرحلة قبل ما تتغطى باللي بعدها. اضغط أي بند وهيتعبّى في نموذج المعاينة.": "Sound finishing starts before materials arrive: a written specification, a clear order of items, and a check on every stage before the next one covers it. Tap any item to add it to the visit form.", "المباني والمحارة": "Masonry & Plastering", "البداية من تعديل التقسيم وبناء الحوائط وفتح أماكن الأبواب والشبابيك بالمقاس النهائي، ثم محارة مستوية ورأسية وحماية الزوايا حتى تبقى الأركان مستقيمة وتتحمل الاستعمال.": "It starts with layout changes, new walls and door and window openings at their final sizes, then flat, plumb plastering and protected corners that stay straight in daily use.", "هدم وإزالات": "Demolition & Removal", "إزالة الحوائط أو التشطيبات القديمة بالترتيب الآمن، مع حماية الأجزاء الباقية وترحيل المخلفات قبل بدء البنود الجديدة.": "Removing old walls or finishes in a safe sequence, protecting what remains and clearing debris before new items begin.", "مباني جديدة": "New Masonry", "بناء الحوائط والقواطيع الجديدة على المحاور والمقاسات المعتمدة، مع مراجعة الاستقامة والرأسية قبل المحارة.": "Building new walls and partitions to the approved lines and sizes, checking straightness and plumb before plastering.", "فتحات": "Openings", "تجهيز فتحات الأبواب والشبابيك بالمقاس النهائي وترك الخلوص اللازم للتركيب والتشطيب حول الحلق.": "Preparing door and window openings at final size, leaving the clearance needed for installation and finishing around the frame.", "محارة": "Plastering", "محارة مستوية ورأسية بزوايا مضبوطة، تجهّز الحائط للدهان أو التجليد من غير موجات أو فروق ظاهرة.": "Flat, plumb plastering with true corners, readying the wall for paint or cladding with no waves or visible steps.", "حماية الزوايا": "Corner Protection", "حماية أركان الحوائط حتى تحافظ على استقامتها وتقل فرص كسرها أو تآكلها مع الاستعمال اليومي.": "Protecting wall corners so they stay straight and are less likely to chip or wear in daily use.", "تأسيس الكهروميكانيكال": "MEP First Fix", "مواسير الكهرباء والسباكة ونحاس التكييف وتمديدات التيار الخفيف تُضبط أماكنها وتُفحص قبل تغطيتها بالمحارة أو الأسقف، حتى لا نحتاج تكسيرًا بعد انتهاء التشطيب.": "Electrical and plumbing pipework, AC copper and low-current cabling are positioned and checked before plaster or ceilings cover them, so nothing has to be broken open after finishing.", "تأسيس كهرباء": "Electrical First Fix", "تحديد أماكن العلب والمواسير والأسلاك ومساراتها قبل المحارة، وفحصها قبل إغلاق الحوائط.": "Setting electrical box, conduit and wiring positions and routes before plastering, and checking them before walls are closed.", "تأسيس سباكة": "Plumbing First Fix", "تمديد مواسير التغذية والصرف بميول صحيحة واختبارها قبل التغطية، حتى لا تظهر مشكلة بعد تركيب البلاط.": "Running supply and drainage pipework at correct falls and testing it before covering, so no fault appears after tiling.", "نحاس التكييف": "AC Copper Piping", "تمديد نحاس التكييف وعزله وتجهيز مساراته قبل إغلاق الحوائط والأسقف، مع ترك أماكن الصيانة واضحة.": "Running and insulating AC copper and preparing its routes before walls and ceilings close, with maintenance access kept clear.", "تيار خفيف": "Low-Current Systems", "تمديدات الإنترنت والكاميرات والدش داخل مواسير مخصصة، لتكون جاهزة من غير أسلاك ظاهرة بعد التشطيب.": "Internet, camera and satellite cabling in dedicated conduits, ready with no visible wires after finishing.", "العزل وطبقات التسوية": "Waterproofing & Screeds", "الحمامات والمطابخ والتراسات والأسطح تُعزل وتُختبر قبل تركيب أي بلاط فوقها، وتُضبط طبقات التسوية على المنسوب النهائي للأرضية من البداية.": "Bathrooms, kitchens, terraces and roofs are waterproofed and tested before any tile is laid over them, with screeds set to the final floor level from the start.", "عزل الحمامات": "Bathroom Waterproofing", "عزل أرضية الحمام والأجزاء الرطبة من حوائطه قبل البلاط، مع معالجة الزوايا ومواضع الصرف.": "Waterproofing the bathroom floor and wet wall areas before tiling, treating corners and drainage points.", "عزل المطابخ": "Kitchen Waterproofing", "عزل منطقة المطبخ المعرضة للمية قبل الأرضيات ووحدات المطبخ، خصوصًا حول الحوض والصرف.": "Waterproofing the kitchen areas exposed to water before floors and units, especially around the sink and drainage.", "عزل التراسات": "Terrace Waterproofing", "عزل التراس مع ضبط ميول التصريف نحو الصرف، حتى لا تقف المية على الأرضية أو تتسرب للحوائط.": "Waterproofing the terrace with drainage falls set correctly, so water neither ponds nor seeps into walls.", "عزل الأسطح": "Roof Waterproofing", "عزل السطح ضد المية، ومعالجة الفواصل والزوايا ومواضع الصرف قبل طبقة التشطيب النهائية.": "Waterproofing the roof against water, treating joints, corners and drainage points before the final finish layer.", "اختبار العزل": "Waterproofing Test", "اختبار العزل بالماء ومراجعة أي تسريب أو ضعف قبل تغطيته بالبلاط أو طبقات التسوية.": "Testing waterproofing with water and checking for leaks or weak points before tiles or screeds cover it.", "طبقات التسوية": "Screed Layers", "ضبط مناسيب الأرضيات وميول الأماكن الرطبة قبل تركيب الرخام أو البورسلين أو الخشب.": "Setting floor levels and wet-area falls before marble, porcelain or wood is installed.", "الرخام والبورسلين والخشب": "Marble, Porcelain & Wood", "نختار البلاطات من نفس التشغيلة ونفرشها على الأرض قبل التركيب لمراجعة العروق ودرجة اللون واتجاه القطع وخطوط الفواصل، فلا تُترك هذه القرارات للحظة التركيب.": "Slabs are chosen from the same batch and dry-laid before installation to check veining, shade, cut direction and joint lines, so those decisions are not left to installation day.", "رخام": "Marble", "اختيار الرخام من تشغيلة واحدة قدر الإمكان، وفرشه قبل التركيب لضبط العروق واللون والفواصل والمنسوب.": "Choosing marble from one batch where possible and dry-laying it to set veining, shade, joints and level.", "بورسلين": "Porcelain", "تركيب البورسلين على منسوب وميول مضبوطة، بفواصل منتظمة وتقطيع نظيف عند الأركان ومواضع الصرف.": "Installing porcelain at correct levels and falls, with regular joints and clean cuts at corners and drains.", "أرضيات خشب": "Wood Flooring", "تركيب الأرضيات الخشبية على قاعدة مستوية وجافة، مع فواصل تمدد ونهايات مضبوطة عند الأبواب والحوائط.": "Installing wood flooring on a level, dry base, with expansion gaps and neat terminations at doors and walls.", "أسقف الجبس بورد": "Gypsum Board Ceilings", "أسقف جبس بورد على هياكل معدنية، مع كرانيش للإضاءة المخفية وجيوب للستائر وأجزاء ساقطة تمرر مسارات التكييف وتخفيها عن العين.": "Gypsum ceilings on metal framing, with coves for hidden lighting, curtain pockets and dropped sections that route and conceal air-conditioning runs.", "أسقف جبس بورد": "Gypsum Ceilings", "تنفيذ السقف على هيكل معدني ثابت، مع توزيع فتحات الإضاءة والتكييف والخدمات قبل إغلاق الألواح.": "Building the ceiling on rigid metal framing, setting out lighting, AC and service openings before boards close it.", "كرانيش إضاءة مخفية": "Hidden-Light Coves", "كرانيش مصممة لإخفاء مصدر الإضاءة وتوزيع نور غير مباشر وهادئ على السقف والحائط.": "Coves designed to hide the light source and wash the ceiling and wall with soft, indirect light.", "جيوب ستائر": "Curtain Pockets", "جيوب داخل السقف تخفي مسارات الستائر وتترك الواجهة نظيفة من غير مواسير ظاهرة.": "Ceiling pockets that hide curtain tracks and leave the elevation clean, with no visible rails.", "أسقف ساقطة لمسارات التكييف": "Dropped Ceilings for AC Routes", "أجزاء ساقطة من السقف تمرر دكتات ومواسير التكييف وتخفيها، مع مراعاة الارتفاع وفتحات الصيانة.": "Dropped ceiling sections that route and conceal AC ducts and pipes, allowing for height and maintenance openings.", "الدهانات وتشطيبات الحوائط": "Paints & Wall Finishes", "نظام دهان متكامل من تجهيز السطح حتى الوجه الأخير، وورق حائط ودهانات ديكورية وتجاليد حجر أو خشب، على أن تُعتمد الدرجة والخامة على عينة قبل التنفيذ.": "A complete paint system from surface preparation to the final coat, plus wallpaper, decorative paints and stone or wood cladding — with shade and material approved on a sample before application.", "دهانات": "Painting", "تجهيز السطح ومعالجة العيوب ثم تنفيذ طبقات الدهان حتى الوجه الأخير، وترك الوجه النهائي بعد انتهاء الأعمال المتربة.": "Preparing the surface and treating defects, then applying paint coats to the final finish — left until dusty work ends.", "ورق حائط": "Wallpaper", "تركيب ورق الحائط على سطح مجهز، بفواصل غير ظاهرة واستمرارية في النقشة عند التقاء الشرائح.": "Hanging wallpaper on a prepared surface with hidden seams and pattern continuity across strips.", "دهانات ديكورية": "Decorative Paints", "تنفيذ التأثير الديكوري بعد اعتماد عينة حقيقية للدرجة والملمس، حتى لا تختلف النتيجة على الحائط كله.": "Applying the decorative effect only after approving a real sample of shade and texture, so the whole wall matches.", "تجاليد حجر": "Stone Cladding", "تجليد الحوائط بالحجر بتثبيت مناسب لوزنه، وفواصل منتظمة وتشطيب نظيف عند الأركان والنهايات.": "Cladding walls in stone with fixing suited to its weight, regular joints and clean corners and terminations.", "تجاليد خشب": "Wood Cladding", "تجليد الحوائط بالخشب أو بدائله المناسبة، مع ضبط اتجاه الألواح والفواصل ومواضع الكهرباء.": "Cladding walls in wood or a suitable alternative, setting board direction, joints and electrical positions.", "الأبواب والنجارة والتركيبات": "Doors, Joinery & Fittings", "في المرحلة الأخيرة تُركّب الأبواب والدواليب والمطابخ والأدوات الصحية والإكسسوارات الكهربائية وفق المقاسات والرسومات المعتمدة، ثم تُضبط وتُجرّب قبل التسليم.": "In the final stage, doors, wardrobes, kitchens, sanitary ware and electrical accessories are installed to the approved sizes and drawings, then adjusted and tested before handover.", "أبواب": "Doors", "تركيب الأبواب وضبط الحلق والمفصلات والكوالين، والتأكد من الفتح والقفل والخلوص قبل التسليم.": "Installing doors and adjusting frames, hinges and locks, checking opening, closing and clearances before handover.", "دواليب": "Wardrobes", "دواليب مصممة على مقاس المكان، بتقسيم داخلي عملي وضلف وأدراج مضبوطة الحركة.": "Wardrobes designed to the space, with a practical interior layout and smoothly adjusted doors and drawers.", "مطابخ": "Kitchens", "تركيب وحدات المطبخ على مناسيب صحيحة، وضبط الضلف والأدراج ومواضع الحوض والأجهزة والخدمات.": "Installing kitchen units at correct levels, adjusting doors and drawers and setting sink, appliance and service positions.", "أدوات صحية": "Sanitary Ware", "تركيب الأدوات الصحية والخلاطات واختبار التغذية والصرف والتسريب قبل التسليم.": "Installing sanitary ware and mixers and testing supply, drainage and leaks before handover.", "إكسسوارات كهربائية": "Electrical Accessories", "تركيب المفاتيح والبرايز والإكسسوارات الكهربائية وتجربة كل نقطة قبل التسليم.": "Installing switches, sockets and electrical accessories and testing every point before handover.", "من مشاريعنا": "Our Projects", "شغل حقيقي، بصور حقيقية": "Real work, in real photos", "اسحب يمين وشمال وشوف نماذج من تنفيذنا على الطبيعة.": "Swipe through samples of our work on site.", "من مشاريعنا المنفذة": "From our completed projects", "بنشتغل إزاي": "How We Work", "أربع خطوات من الطلب للتسليم": "Four steps from request to handover", "١": "1", "٢": "2", "٣": "3", "٤": "4", "الطلب": "The Request", "ابعت الخدمة ومكان الشغل على النموذج أو واتساب.": "Send the service and job location through the form or WhatsApp.", "المعاينة والقياس": "Inspection & Measurement", "نيجي نقيس على الطبيعة ونشوف المكان بنفسنا.": "We come and measure on site and see the place ourselves.", "عرض سعر لكل بند": "Itemised Quote", "سعر مفصّل بند بند، من غير مفاجآت بعدين.": "A price broken down item by item, with no surprises later.", "التصنيع والتركيب": "Fabrication & Installation", "نصنّع ونركّب ونسلمك الشغل جاهز.": "We fabricate, install and hand the work over ready.", "معمار للالمونيوم والتشطيبات": "Memar Aluminum & Finishing", "بنشتغل في الألومنيوم والواجهات والتشطيبات، ومعاينة وقياس على الطبيعة قبل عرض سعر مفصّل لكل بند.": "We work in aluminum, facades and finishing — with on-site inspection and measurement before an itemised quote for every item.", "شغلنا موثّق بالصور: ٧٢ مشروعًا و١٠٦٩ صورة من تنفيذنا، وتقدر تشوف نماذج حقيقية في قسم أعمالنا.": "Our work is documented in photos: 72 projects and 1,069 photos of our execution — see real samples in Our Work.", "شوف أعمالنا ←": "See our work →", "لو بتشتغل في الألومنيوم أو التشطيبات وعاوز تنضم لفريقنا، ابعتلنا خبرتك على واتساب.": "If you work in aluminum or finishing and want to join our team, send us your experience on WhatsApp.", "اسأل عن الوظائف ←": "Ask about careers →", "الخصوص، القليوبية · السبت – الخميس ٩–٦ · الجمعة إجازة.": "El-Khosous, Qalyubia · Sat – Thu 9–6 · Friday off.", "احجز زيارة معاينة ←": "Book a site visit →", "اطلب معاينة": "Request a Visit", "سيب بياناتك، وهنكلمك": "Leave your details and we will call you", "الاسم": "Name", "رقم الموبايل": "Mobile Number", "الخدمة": "Service", "مكان الشغل": "Job Location", "تفاصيل الشغل (اختياري)": "Job Details (optional)", "ابعت طلب المعاينة واتساب": "Send Visit Request on WhatsApp", "معمار للالمونيوم": "Memar Aluminum", "الخصوص، القليوبية · السبت – الخميس ٩–٦ · الجمعة إجازة": "El-Khosous, Qalyubia · Sat – Thu 9–6 · Friday off", "واتساب": "WhatsApp", "اللغة": "Language", "الوضع الليلي": "Night mode", "فتح القائمة": "Open menu", "القائمة الرئيسية": "Main menu", "إغلاق القائمة": "Close menu", "مول سكاي دجلة بالعاشر من رمضان من تنفيذ معمار": "Sky Degla Mall, 10th of Ramadan — executed by Memar", "من أعمال معمار للالمونيوم": "From Memar Aluminum works", "اسمك الكريم": "Your name", "المدينة / المنطقة": "City / area", "المقاسات التقريبية أو أي تفاصيل تانية": "Approximate sizes or any other details", "تشطيبات: معمار": "Finishing: Memar", "تشطيبات: للامونيوم": "Finishing: Aluminum", "تشطيبات: ع": "Finishing: ع", "تشطيبات: من نحن": "Finishing: About Us", "تشطيبات: خدماتنا": "Finishing: Our Services", "تشطيبات: أعمالنا": "Finishing: Our Work", "تشطيبات: الجوائز والشهادات": "Finishing: Awards & Certificates", "تشطيبات: الوظائف": "Finishing: Careers", "تشطيبات: تواصل معنا": "Finishing: Contact Us", "تشطيبات: احجز زيارة معاينة": "Finishing: Book a Site Visit", "تشطيبات: اطلب عرضًا للشركات": "Finishing: Request a Corporate Quote", "تشطيبات: السبت – الخميس · ٩ صباحًا – ٦ مساءً": "Finishing: Sat – Thu · 9 AM – 6 PM", "تشطيبات: معاينة وقياس على الطبيعة الأول، وبعدها عرض سعر مفصّل لكل بند — قبل ما تدفع جنيه في الخامة.": "Finishing: We inspect and measure on site first, then give you an itemised quote — before you spend a pound on materials.", "تشطيبات: واتساب مباشر": "Finishing: WhatsApp Us", "تشطيبات: ٠": "Finishing: 0", "تشطيبات: مشروع موثّق بالصور": "Finishing: Projects documented in photos", "تشطيبات: صورة من شغلنا": "Finishing: Photos of our work", "تشطيبات: خدمات متخصصة": "Finishing: Specialised services", "تشطيبات: شبابيك وأبواب ألومنيوم ✦ واجهات زجاجية ✦ كلادينج ✦ كيرتن وول ✦ هاندريل زجاج ✦ ديكورات وتشطيبات ✦ أعمال إعلانات وحروف ✦": "Finishing: Aluminum Windows & Doors ✦ Glass Facades ✦ Cladding ✦ Curtain Walls ✦ Glass Handrails ✦ Decor & Finishing ✦ Signage & Letters ✦", "تشطيبات: سبع خدمات، شغل واحد مضبوط": "Finishing: Seven services, one standard of work", "تشطيبات: اختار الخدمة اللي محتاجها، وهتتعبّى لوحدها في نموذج المعاينة تحت.": "Finishing: Pick the service you need and it fills itself into the visit form below.", "تشطيبات: شبابيك وأبواب ألومنيوم": "Finishing: Aluminum Windows & Doors", "تشطيبات: واجهات زجاجية": "Finishing: Glass Facades", "تشطيبات: كلادينج": "Finishing: Cladding", "تشطيبات: كيرتن وول": "Finishing: Curtain Walls", "تشطيبات: هاندريل زجاج": "Finishing: Glass Handrails", "تشطيبات: ديكورات وتشطيبات": "Finishing: Decor & Finishing", "تشطيبات: أعمال إعلانات وحروف": "Finishing: Signage & Letters", "تشطيبات: اضغط لاختيار الخدمة في طلب المعاينة": "Finishing: Tap to select this service in your visit request", "تشطيبات: اختر الخدمة ←": "Finishing: Select service →", "تشطيبات: بنود التشطيبات": "Finishing: Finishing Items", "تشطيبات: التشطيب المضبوط بيبدأ قبل وصول الخامات: مواصفة مكتوبة، وترتيب واضح للبنود، وفحص لكل مرحلة قبل ما تتغطى باللي بعدها. اضغط أي بند وهيتعبّى في نموذج المعاينة.": "Finishing: Every item explained, in execution order — from demolition and masonry to final fittings and handover. Tap any item to add it to the visit form.", "تشطيبات: المباني والمحارة": "Finishing: Masonry & Plastering", "تشطيبات: البداية من تعديل التقسيم وبناء الحوائط وفتح أماكن الأبواب والشبابيك بالمقاس النهائي، ثم محارة مستوية ورأسية وحماية الزوايا حتى تبقى الأركان مستقيمة وتتحمل الاستعمال.": "Finishing: We start from the base: alterations, new masonry and openings to exact sizes, flat and plumb plastering, and protected corners that stay straight and resist knocks.", "تشطيبات: هدم وإزالات": "Finishing: Demolition & Removal", "تشطيبات: إزالة الحوائط أو التشطيبات القديمة بالترتيب الآمن، مع حماية الأجزاء الباقية وترحيل المخلفات قبل بدء البنود الجديدة.": "Finishing: Removing old walls and finishes safely, without damaging what surrounds them.", "تشطيبات: مباني جديدة": "Finishing: New Masonry", "تشطيبات: بناء الحوائط والقواطيع الجديدة على المحاور والمقاسات المعتمدة، مع مراجعة الاستقامة والرأسية قبل المحارة.": "Finishing: Building new walls and partitions to the required size and line.", "تشطيبات: فتحات": "Finishing: Openings", "تشطيبات: تجهيز فتحات الأبواب والشبابيك بالمقاس النهائي وترك الخلوص اللازم للتركيب والتشطيب حول الحلق.": "Finishing: Door and window openings finished to their final sizes before installation.", "تشطيبات: محارة": "Finishing: Plastering", "تشطيبات: محارة مستوية ورأسية بزوايا مضبوطة، تجهّز الحائط للدهان أو التجليد من غير موجات أو فروق ظاهرة.": "Finishing: Flat, plumb plastering that readies the wall for paint with no waves.", "تشطيبات: حماية الزوايا": "Finishing: Corner Protection", "تشطيبات: حماية أركان الحوائط حتى تحافظ على استقامتها وتقل فرص كسرها أو تآكلها مع الاستعمال اليومي.": "Finishing: Protected corners that keep edges straight and safe from knocks and chipping.", "تشطيبات: تأسيس الكهروميكانيكال": "Finishing: MEP First Fix", "تشطيبات: مواسير الكهرباء والسباكة ونحاس التكييف وتمديدات التيار الخفيف تُضبط أماكنها وتُفحص قبل تغطيتها بالمحارة أو الأسقف، حتى لا نحتاج تكسيرًا بعد انتهاء التشطيب.": "Finishing: First-fix services are set out and checked before they are covered: electrical, plumbing, AC copper and low-current — so nothing is broken open after finishing.", "تشطيبات: تأسيس كهرباء": "Finishing: Electrical First Fix", "تشطيبات: تحديد أماكن العلب والمواسير والأسلاك ومساراتها قبل المحارة، وفحصها قبل إغلاق الحوائط.": "Finishing: Electrical boxes, conduits and wiring in their final positions before plastering.", "تشطيبات: تأسيس سباكة": "Finishing: Plumbing First Fix", "تشطيبات: تمديد مواسير التغذية والصرف بميول صحيحة واختبارها قبل التغطية، حتى لا تظهر مشكلة بعد تركيب البلاط.": "Finishing: Supply and drainage pipework at correct falls, tested before covering.", "تشطيبات: نحاس التكييف": "Finishing: AC Copper Piping", "تشطيبات: تمديد نحاس التكييف وعزله وتجهيز مساراته قبل إغلاق الحوائط والأسقف، مع ترك أماكن الصيانة واضحة.": "Finishing: Insulated AC copper runs installed before walls and ceilings are closed.", "تشطيبات: تيار خفيف": "Finishing: Low-Current Systems", "تشطيبات: تمديدات الإنترنت والكاميرات والدش داخل مواسير مخصصة، لتكون جاهزة من غير أسلاك ظاهرة بعد التشطيب.": "Finishing: Internet, camera and satellite cabling with no visible wires later.", "تشطيبات: العزل وطبقات التسوية": "Finishing: Waterproofing & Screeds", "تشطيبات: الحمامات والمطابخ والتراسات والأسطح تُعزل وتُختبر قبل تركيب أي بلاط فوقها، وتُضبط طبقات التسوية على المنسوب النهائي للأرضية من البداية.": "Finishing: Waterproofing wet areas and roofs, tested before anything is laid over it, on screeds set to the final floor level.", "تشطيبات: عزل الحمامات": "Finishing: Bathroom Waterproofing", "تشطيبات: عزل أرضية الحمام والأجزاء الرطبة من حوائطه قبل البلاط، مع معالجة الزوايا ومواضع الصرف.": "Finishing: Waterproofing bathroom floors and walls before tiling to prevent leaks.", "تشطيبات: عزل المطابخ": "Finishing: Kitchen Waterproofing", "تشطيبات: عزل منطقة المطبخ المعرضة للمية قبل الأرضيات ووحدات المطبخ، خصوصًا حول الحوض والصرف.": "Finishing: Waterproofing the kitchen wet zone before floors and units go in.", "تشطيبات: عزل التراسات": "Finishing: Terrace Waterproofing", "تشطيبات: عزل التراس مع ضبط ميول التصريف نحو الصرف، حتى لا تقف المية على الأرضية أو تتسرب للحوائط.": "Finishing: Terrace waterproofing with correct drainage falls so water never ponds.", "تشطيبات: عزل الأسطح": "Finishing: Roof Waterproofing", "تشطيبات: عزل السطح ضد المية، ومعالجة الفواصل والزوايا ومواضع الصرف قبل طبقة التشطيب النهائية.": "Finishing: Roof insulation against water and heat before the final finish layer.", "تشطيبات: اختبار العزل": "Finishing: Waterproofing Test", "تشطيبات: اختبار العزل بالماء ومراجعة أي تسريب أو ضعف قبل تغطيته بالبلاط أو طبقات التسوية.": "Finishing: Flooding and testing the waterproofing before any tile covers it.", "تشطيبات: طبقات التسوية": "Finishing: Screed Layers", "تشطيبات: ضبط مناسيب الأرضيات وميول الأماكن الرطبة قبل تركيب الرخام أو البورسلين أو الخشب.": "Finishing: Levelling floors to the final level before marble or porcelain.", "تشطيبات: الرخام والبورسلين والخشب": "Finishing: Marble, Porcelain & Wood", "تشطيبات: نختار البلاطات من نفس التشغيلة ونفرشها على الأرض قبل التركيب لمراجعة العروق ودرجة اللون واتجاه القطع وخطوط الفواصل، فلا تُترك هذه القرارات للحظة التركيب.": "Finishing: Slabs are dry-laid and checked first, so veining, shade and joint lines come out planned — not improvised during installation.", "تشطيبات: رخام": "Finishing: Marble", "تشطيبات: اختيار الرخام من تشغيلة واحدة قدر الإمكان، وفرشه قبل التركيب لضبط العروق واللون والفواصل والمنسوب.": "Finishing: Marble floors and walls with level joints and matching veining.", "تشطيبات: بورسلين": "Finishing: Porcelain", "تشطيبات: تركيب البورسلين على منسوب وميول مضبوطة، بفواصل منتظمة وتقطيع نظيف عند الأركان ومواضع الصرف.": "Finishing: Porcelain laid with correct falls and joints, cleanly cut at corners.", "تشطيبات: أرضيات خشب": "Finishing: Wood Flooring", "تشطيبات: تركيب الأرضيات الخشبية على قاعدة مستوية وجافة، مع فواصل تمدد ونهايات مضبوطة عند الأبواب والحوائط.": "Finishing: Wood floors laid on a level base with calculated expansion gaps.", "تشطيبات: أسقف الجبس بورد": "Finishing: Gypsum Board Ceilings", "تشطيبات: أسقف جبس بورد على هياكل معدنية، مع كرانيش للإضاءة المخفية وجيوب للستائر وأجزاء ساقطة تمرر مسارات التكييف وتخفيها عن العين.": "Finishing: Gypsum ceilings on rigid metal framing, coves for hidden lighting, curtain pockets, and dropped ceilings that hide AC routes.", "تشطيبات: أسقف جبس بورد": "Finishing: Gypsum Ceilings", "تشطيبات: تنفيذ السقف على هيكل معدني ثابت، مع توزيع فتحات الإضاءة والتكييف والخدمات قبل إغلاق الألواح.": "Finishing: Gypsum ceilings on metal framing, with light and AC openings set out from the start.", "تشطيبات: كرانيش إضاءة مخفية": "Finishing: Hidden-Light Coves", "تشطيبات: كرانيش مصممة لإخفاء مصدر الإضاءة وتوزيع نور غير مباشر وهادئ على السقف والحائط.": "Finishing: Coves that hide the light strip and wash the ceiling with soft light.", "تشطيبات: جيوب ستائر": "Finishing: Curtain Pockets", "تشطيبات: جيوب داخل السقف تخفي مسارات الستائر وتترك الواجهة نظيفة من غير مواسير ظاهرة.": "Finishing: Ceiling pockets that hide curtain tracks for a clean look.", "تشطيبات: أسقف ساقطة لمسارات التكييف": "Finishing: Dropped Ceilings for AC Routes", "تشطيبات: أجزاء ساقطة من السقف تمرر دكتات ومواسير التكييف وتخفيها، مع مراعاة الارتفاع وفتحات الصيانة.": "Finishing: Dropped ceilings covering AC ducts and pipes without spoiling the look.", "تشطيبات: الدهانات وتشطيبات الحوائط": "Finishing: Paints & Wall Finishes", "تشطيبات: نظام دهان متكامل من تجهيز السطح حتى الوجه الأخير، وورق حائط ودهانات ديكورية وتجاليد حجر أو خشب، على أن تُعتمد الدرجة والخامة على عينة قبل التنفيذ.": "Finishing: A full paint system from primer to final coat, plus wallpaper, decorative paints and stone or wood cladding — colours approved on a sample first.", "تشطيبات: دهانات": "Finishing: Painting", "تشطيبات: تجهيز السطح ومعالجة العيوب ثم تنفيذ طبقات الدهان حتى الوجه الأخير، وترك الوجه النهائي بعد انتهاء الأعمال المتربة.": "Finishing: Wall and ceiling painting on sound preparation, with a clean, mark-free final coat.", "تشطيبات: ورق حائط": "Finishing: Wallpaper", "تشطيبات: تركيب ورق الحائط على سطح مجهز، بفواصل غير ظاهرة واستمرارية في النقشة عند التقاء الشرائح.": "Finishing: Wallpaper hung with hidden seams and an unbroken pattern.", "تشطيبات: دهانات ديكورية": "Finishing: Decorative Paints", "تشطيبات: تنفيذ التأثير الديكوري بعد اعتماد عينة حقيقية للدرجة والملمس، حتى لا تختلف النتيجة على الحائط كله.": "Finishing: Decorative wall effects in shades approved on a sample before application.", "تشطيبات: تجاليد حجر": "Finishing: Stone Cladding", "تشطيبات: تجليد الحوائط بالحجر بتثبيت مناسب لوزنه، وفواصل منتظمة وتشطيب نظيف عند الأركان والنهايات.": "Finishing: Stone wall cladding, firmly fixed with consistent joints.", "تشطيبات: تجاليد خشب": "Finishing: Wood Cladding", "تشطيبات: تجليد الحوائط بالخشب أو بدائله المناسبة، مع ضبط اتجاه الألواح والفواصل ومواضع الكهرباء.": "Finishing: Wood wall cladding that gives the space warmth and order.", "تشطيبات: الأبواب والنجارة والتركيبات": "Finishing: Doors, Joinery & Fittings", "تشطيبات: في المرحلة الأخيرة تُركّب الأبواب والدواليب والمطابخ والأدوات الصحية والإكسسوارات الكهربائية وفق المقاسات والرسومات المعتمدة، ثم تُضبط وتُجرّب قبل التسليم.": "Finishing: The last stage before handover: doors, wardrobes, kitchens, sanitary ware and electrical accessories fitted and adjusted to their final sizes.", "تشطيبات: أبواب": "Finishing: Doors", "تشطيبات: تركيب الأبواب وضبط الحلق والمفصلات والكوالين، والتأكد من الفتح والقفل والخلوص قبل التسليم.": "Finishing: Doors hung with aligned hinges and locks, opening and closing smoothly.", "تشطيبات: دواليب": "Finishing: Wardrobes", "تشطيبات: دواليب مصممة على مقاس المكان، بتقسيم داخلي عملي وضلف وأدراج مضبوطة الحركة.": "Finishing: Wardrobes sized to the space with a practical interior layout.", "تشطيبات: مطابخ": "Finishing: Kitchens", "تشطيبات: تركيب وحدات المطبخ على مناسيب صحيحة، وضبط الضلف والأدراج ومواضع الحوض والأجهزة والخدمات.": "Finishing: Kitchen units installed at the right levels, with drawers and doors aligned.", "تشطيبات: أدوات صحية": "Finishing: Sanitary Ware", "تشطيبات: تركيب الأدوات الصحية والخلاطات واختبار التغذية والصرف والتسريب قبل التسليم.": "Finishing: Sanitary ware and mixers installed and tested before handover.", "تشطيبات: إكسسوارات كهربائية": "Finishing: Electrical Accessories", "تشطيبات: تركيب المفاتيح والبرايز والإكسسوارات الكهربائية وتجربة كل نقطة قبل التسليم.": "Finishing: Switches, sockets and electrical accessories fitted and tested one by one.", "تشطيبات: من مشاريعنا": "Finishing: Our Projects", "تشطيبات: شغل حقيقي، بصور حقيقية": "Finishing: Real work, in real photos", "تشطيبات: اسحب يمين وشمال وشوف نماذج من تنفيذنا على الطبيعة.": "Finishing: Swipe through samples of our work on site.", "تشطيبات: من مشاريعنا المنفذة": "Finishing: From our completed projects", "تشطيبات: بنشتغل إزاي": "Finishing: How We Work", "تشطيبات: أربع خطوات من الطلب للتسليم": "Finishing: Four steps from request to handover", "تشطيبات: ١": "Finishing: 1", "تشطيبات: ٢": "Finishing: 2", "تشطيبات: ٣": "Finishing: 3", "تشطيبات: ٤": "Finishing: 4", "تشطيبات: الطلب": "Finishing: The Request", "تشطيبات: ابعت الخدمة ومكان الشغل على النموذج أو واتساب.": "Finishing: Send the service and job location through the form or WhatsApp.", "تشطيبات: المعاينة والقياس": "Finishing: Inspection & Measurement", "تشطيبات: نيجي نقيس على الطبيعة ونشوف المكان بنفسنا.": "Finishing: We come and measure on site and see the place ourselves.", "تشطيبات: عرض سعر لكل بند": "Finishing: Itemised Quote", "تشطيبات: سعر مفصّل بند بند، من غير مفاجآت بعدين.": "Finishing: A price broken down item by item, with no surprises later.", "تشطيبات: التصنيع والتركيب": "Finishing: Fabrication & Installation", "تشطيبات: نصنّع ونركّب ونسلمك الشغل جاهز.": "Finishing: We fabricate, install and hand the work over ready.", "تشطيبات: معمار للالمونيوم والتشطيبات": "Finishing: Memar Aluminum & Finishing", "تشطيبات: بنشتغل في الألومنيوم والواجهات والتشطيبات، ومعاينة وقياس على الطبيعة قبل عرض سعر مفصّل لكل بند.": "Finishing: We work in aluminum, facades and finishing — with on-site inspection and measurement before an itemised quote for every item.", "تشطيبات: شغلنا موثّق بالصور: ٧٢ مشروعًا و١٠٦٩ صورة من تنفيذنا، وتقدر تشوف نماذج حقيقية في قسم أعمالنا.": "Finishing: Our work is documented in photos: 72 projects and 1,069 photos of our execution — see real samples in Our Work.", "تشطيبات: شوف أعمالنا ←": "Finishing: See our work →", "تشطيبات: لو بتشتغل في الألومنيوم أو التشطيبات وعاوز تنضم لفريقنا، ابعتلنا خبرتك على واتساب.": "Finishing: If you work in aluminum or finishing and want to join our team, send us your experience on WhatsApp.", "تشطيبات: اسأل عن الوظائف ←": "Finishing: Ask about careers →", "تشطيبات: الخصوص، القليوبية · السبت – الخميس ٩–٦ · الجمعة إجازة.": "Finishing: El-Khosous, Qalyubia · Sat – Thu 9–6 · Friday off.", "تشطيبات: احجز زيارة معاينة ←": "Finishing: Book a site visit →", "تشطيبات: اطلب معاينة": "Finishing: Request a Visit", "تشطيبات: سيب بياناتك، وهنكلمك": "Finishing: Leave your details and we will call you", "تشطيبات: الاسم": "Finishing: Name", "تشطيبات: رقم الموبايل": "Finishing: Mobile Number", "تشطيبات: الخدمة": "Finishing: Service", "تشطيبات: مكان الشغل": "Finishing: Job Location", "تشطيبات: تفاصيل الشغل (اختياري)": "Finishing: Job Details (optional)", "تشطيبات: ابعت طلب المعاينة واتساب": "Finishing: Send Visit Request on WhatsApp", "تشطيبات: معمار للالمونيوم": "Finishing: Memar Aluminum", "تشطيبات: الخصوص، القليوبية · السبت – الخميس ٩–٦ · الجمعة إجازة": "Finishing: El-Khosous, Qalyubia · Sat – Thu 9–6 · Friday off", "تشطيبات: واتساب": "Finishing: WhatsApp", "تشطيبات: اللغة": "Finishing: Language", "تشطيبات: الوضع الليلي": "Finishing: Night mode", "تشطيبات: فتح القائمة": "Finishing: Open menu", "تشطيبات: القائمة الرئيسية": "Finishing: Main menu", "تشطيبات: إغلاق القائمة": "Finishing: Close menu", "تشطيبات: مول سكاي دجلة بالعاشر من رمضان من تنفيذ معمار": "Finishing: Sky Degla Mall, 10th of Ramadan — executed by Memar", "تشطيبات: من أعمال معمار للالمونيوم": "Finishing: From Memar Aluminum works", "تشطيبات: اسمك الكريم": "Finishing: Your name", "تشطيبات: المدينة / المنطقة": "Finishing: City / area", "تشطيبات: المقاسات التقريبية أو أي تفاصيل تانية": "Finishing: Approximate sizes or any other details", "كل خامة ونظام دهان وتفصيلة سقف أو نجارة تتحدد بالاسم والدرجة في عرض سعر مفصّل لكل بند قبل بدء الشغل، وبعدها التنفيذ والفحص مرحلة مرحلة، عشان ما يبقاش فيه بند غامض أو مفاجأة في النص.": "Every material, paint system and ceiling or joinery detail is named with its grade in an itemised quote before work starts, then executed and checked stage by stage — so no item stays vague and no surprise appears midway.", "مستويات التشطيب": "Finishing Levels", "في مصر تتدرج المسميات من لوكس إلى سوبر لوكس ثم ألترا سوبر لوكس وهاي إند، وغالبًا تعكس كمية الرخام الطبيعي وتفاصيل الجبس والنجارة الخاصة داخل الوحدة. هذه المسميات اختصار وليست مواصفة موحدة، لذلك نحوّل المستوى الذي تختاره إلى خامات ودرجات محددة بالاسم داخل عرض السعر المفصّل، ويمكن توزيع الميزانية بذكاء: خامة أعلى في الاستقبال، وخامة عملية في الأماكن الخدمية.": "In Egypt the labels run from lux to super lux, ultra super lux and high-end, and mostly reflect how much natural marble, gypsum detail and custom joinery a unit contains. The labels are shorthand, not a standard specification, so we turn your chosen level into named materials and grades in the itemised quote — and the budget can be allocated sensibly, with a higher material in reception areas and a practical one in service areas.", "فحوصات قبل التغطية": "Checks Before Covering", "جودة التشطيب تظهر بعد الاستعمال، حين تتبقع خامة ضعيفة المعالجة أو يتشقق دهان ضعيف عند الأركان. الفحص الموثق قبل تغطية كل مرحلة هو ما يقلل هذه المشكلات من الأساس.": "Finishing quality shows after use, when a poorly treated material stains or weak paint cracks at corners. Documented checks before each stage is covered are what reduce those problems from the start.", "اعتماد العينات والرسومات": "Approving Samples & Drawings", "اعتماد العينات والرسومات التنفيذية كتابةً قبل توريد الخامات أو بدء التصنيع.": "Samples and shop drawings approved in writing before materials are ordered or fabrication begins.", "اختبار الأماكن الرطبة": "Testing Wet Areas", "اختبار العزل في الحمامات والمطابخ والتراسات قبل تركيب أول بلاطة فوقه.": "Waterproofing in bathrooms, kitchens and terraces tested before the first tile is laid over it.", "فحص التأسيسات": "Checking First Fix", "تصوير وفحص تأسيسات الكهرباء والسباكة والتكييف والتيار الخفيف قبل إغلاقها.": "Electrical, plumbing, AC and low-current first fix photographed and checked before it is closed.", "مراجعة المناسيب والاستقامة": "Checking Levels & Alignment", "مراجعة المناسيب والرأسية وتطابق الفواصل في كل مرحلة قبل الانتقال للي بعدها.": "Levels, plumb and joint alignment checked at every stage before moving to the next.", "قائمة ملاحظات مكتوبة": "Written Snag List", "حصر الملاحظات كتابةً وإغلاقها وإعادة فحصها قبل التسليم النهائي.": "Snags recorded in writing, closed and re-inspected before final handover.", "مراحل تنفيذ التشطيب": "Finishing Execution Stages", "المعاينة والتصميم وعرض السعر المفصّل": "Survey, Design & Itemised Quote", "رفع الوضع القائم ومراجعة المخطط والاختيارات والرسومات التنفيذية، ثم عرض سعر لكل بند تعتمده قبل توريد الخامات.": "Surveying existing conditions and reviewing the layout, selections and shop drawings, then an itemised quote you approve before materials are ordered.", "الهدم والمباني وتأسيس الكهروميكانيكال": "Demolition, Masonry & MEP First Fix", "الإزالات والمباني الجديدة ومواسير الكهرباء والسباكة ونحاس التكييف وتمديدات التيار الخفيف، وتُفحص كلها قبل تغطيتها.": "Removals, new masonry, electrical and plumbing pipework, AC copper and low-current cabling — all checked before they are covered.", "المحارة والعزل والأسقف": "Plastering, Waterproofing & Ceilings", "محارة مستوية وعزل مُختبَر، ثم أسقف الجبس بورد مع توزيع فتحات الإضاءة والتكييف من البداية.": "Flat plastering and tested waterproofing, then gypsum ceilings with lighting and AC openings set out from the start.", "الرخام والأرضيات وأوجه الدهان الأولى": "Marble, Flooring & First Paint Coats", "تركيب الرخام والبورسلين والأرضيات وفق الفرش المعتمد، وتنفيذ أوجه الدهان الأولى أثناء تجهيز النجارة.": "Marble, porcelain and flooring installed to the approved setting-out, with first paint coats applied while joinery is prepared.", "النجارة والتركيبات والوجه الأخير": "Joinery, Fittings & Final Coat", "تركيب الأبواب والمطابخ والدواليب والتركيبات، ثم الوجه الأخير للدهان بعد انتهاء الأعمال المتربة.": "Doors, kitchens, wardrobes and fittings installed, then the final paint coat once dusty work ends.", "حصر الملاحظات والتسليم": "Snagging & Handover", "معاينة مشتركة مقابل الرسومات والمواصفات، وإغلاق الملاحظات، وتنظيف شامل، وتسليم المستندات المتفق عليها.": "A joint inspection against drawings and specifications, snag closure, thorough cleaning and handover of the agreed documents.", "المدة الفعلية تتحدد بعد المعاينة حسب المساحة وحالة البداية وحجم البنود، والخامات أو النجارة التي تحتاج تصنيعًا تُطلب فور اعتماد اختياراتها.": "The actual duration is set after survey, based on area, starting condition and scope; materials and joinery needing fabrication are ordered as soon as selections are approved.", "إيه اللي بيحرّك تكلفة التشطيب؟": "What Drives Finishing Cost?", "حالة البداية": "Starting Condition", "وحدة على الطوب أو نص تشطيب أو وحدة مشطبة يُعاد تطويرها؛ كل حالة لها بنود مختلفة.": "A bare-shell, semi-finished or already finished unit being upgraded — each condition carries different items.", "الرخام والأرضيات": "Marble & Flooring", "الرخام الطبيعي والمستورد من أسرع البنود تأثيرًا في الميزانية، ويتوقف على النوع والكمية والتشغيلة.": "Natural and imported marble is among the fastest items to move the budget, depending on type, quantity and batch.", "حجم النجارة": "Joinery Volume", "المطابخ وغرف الملابس والدواليب والأبواب والتجاليد الخشبية تغيّر التكلفة بحسب المقاسات والخامات.": "Kitchens, dressing rooms, wardrobes, doors and wood cladding change cost with sizes and materials.", "الأسقف والإضاءة والكهروميكانيكال": "Ceilings, Lighting & MEP", "تفاصيل الأسقف والإضاءة وتحديثات التكييف المخفي والكهرباء والسباكة تدخل في حساب كل بند.": "Ceiling and lighting detail and concealed AC, electrical and plumbing upgrades all enter each item’s calculation.", "سعر المتر وحده لا يعني شيئًا قبل كتابة المواصفة التي خلفه. بعد المعاينة تستلم عرضًا مفصّلًا يحمل كل بند كميته وخامته وسعره، فتقدر تعدّل بندًا بعينه بدل التفاوض على مبلغ إجمالي غامض.": "A price per square metre means little until the specification behind it is written. After survey you receive an itemised quote where every item carries its quantity, material and price, so you can adjust a specific item instead of negotiating one vague lump sum.", "أسئلة عن التشطيب": "Finishing Questions", "كيف تُحسب تكلفة التشطيب وسعر المتر؟": "How are finishing cost and price per metre calculated?", "تعتمد التكلفة على مستوى التشطيب وحالة الوحدة ومواصفات الرخام والنجارة والتكييف أكثر من المساحة وحدها. بعد المعاينة نجهز عرضًا مفصّلًا لكل بند، فتعدّل البنود بدل التفاوض على مبلغ إجمالي واحد.": "Cost depends on finishing level, unit condition and the specification of marble, joinery and air conditioning far more than area alone. After survey we prepare an itemised quote, so you adjust items instead of negotiating one lump sum.", "ما الفرق بين السوبر لوكس والألترا سوبر لوكس؟": "What is the difference between super lux and ultra super lux?", "الفرق غالبًا في نسبة الرخام الطبيعي وتفاصيل الجبس والنجارة الخاصة والتركيبات الأعلى. ولأن المسميات غير موحدة، نحدد كل مستوى بخامات ودرجات مكتوبة بالاسم في عرض السعر.": "Mostly the share of natural marble, gypsum detail, custom joinery and higher-grade fittings. Because the labels are not standardised, we define each level in named materials and grades in the quote.", "كم تستغرق مدة التشطيب؟": "How long does finishing take?", "تتوقف المدة على المساحة وحالة البداية وحجم البنود ومواعيد توريد الخامات والنجارة. بعد المعاينة واعتماد النطاق نحدد برنامجًا زمنيًا واضحًا قبل بدء الشغل.": "Duration depends on area, starting condition, scope and material and joinery delivery dates. After survey and scope approval, we set a clear programme before work starts.", "هل تشطبون وحدات نص التشطيب أم الوحدات على الطوب فقط؟": "Do you finish semi-finished units, or only bare shells?", "الاثنتين. في وحدات نص التشطيب نعاين ما تم تنفيذه، ونبقي ما يصلح، ونسعّر فقط الأعمال المطلوبة في بنود منفصلة حتى لا تدفع مرتين.": "Both. In semi-finished units we survey what has been installed, keep what can stay, and price only the required works as separate items so nothing is paid for twice.", "هل يمكن تنفيذ تصميم أعده مصمم آخر؟": "Can you execute a design by another designer?", "نعم، نراجع الرسومات ونوضح ما ينقصها، ونجهز الرسومات التنفيذية اللازمة في الموقع، ثم نسعّر الأعمال بندًا بندًا.": "Yes. We review the drawings, flag what is missing, prepare the shop drawings needed on site, then price the work item by item.", "هل يمكنني توريد بعض الخامات بنفسي؟": "Can I supply some materials myself?", "في أحيان كثيرة نعم. نتفق مسبقًا على البنود التي ستوردها ومواصفاتها ومواعيد توريدها، حتى يبقى عرض السعر والبرنامج والمسؤوليات واضحة.": "Often, yes. We agree in advance which items you will supply, their specification and delivery dates, so the quote, programme and responsibilities stay clear.", "ما الضمان على أعمال التشطيب؟": "What warranty applies to finishing works?", "ضمان التنفيذ يكون وفق الشروط المكتوبة في العقد، والخامات المركبة تحمل ضمانات مصنّعيها التي تُسلّم مع المستندات. اطلب الصيغة الدقيقة قبل التوقيع.": "Workmanship warranty follows the terms written in the contract, and installed materials carry their manufacturers’ warranties, handed over with the documents. Ask for the exact wording before signing."};
+window.__t = s => I18N[s] || s;
+const textNodes = [], attrNodes = [];
+(() => {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n; while (n = walker.nextNode()) {
+    if (n.parentElement.closest('#headline')) continue;
+    if (n.nodeValue.trim()) textNodes.push([n, n.nodeValue]);
+  }
+  document.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(el => {
+    ['placeholder','aria-label','alt'].forEach(a => {
+      if (el.hasAttribute(a)) attrNodes.push([el, a, el.getAttribute(a)]);
+    });
+  });
+  document.querySelectorAll('#fService option').forEach(o => { o.value = o.textContent.trim(); });
+})();
+const headlineAr = document.getElementById('headline').innerHTML;
+const titleAr = document.title;
+const metaDesc = document.querySelector('meta[name=description]');
+const metaAr = metaDesc ? metaDesc.content : '';
+const waLinks = [...document.querySelectorAll('a[href*="wa.me/201124988697?text="]')]
+  .map(a => [a, a.href]);
+const WA_EN = {
+  'السلام عليكم، عاوز عرضًا للشركات': 'Hello, I would like a corporate quote',
+  'السلام عليكم، عاوز معاينة وعرض سعر': 'Hello, I would like a site visit and a quote',
+  'السلام عليكم، بسأل عن وظائف': 'Hello, I am asking about careers'
+};
+function splitHeadline() {
+  const h = document.getElementById('headline'); let i = 0;
+  const walk = node => { [...node.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t => {
+        if (!t.trim()) { f.append(t); return; }
+        const w = document.createElement('span'); w.className = 'w';
+        const sp = document.createElement('span');
+        sp.style.setProperty('--i', i++); sp.textContent = t; w.append(sp); f.append(w);
+      });
+      c.replaceWith(f);
+    } else walk(c);
+  }); };
+  walk(h);
+}
+function setLang(lang) {
+  const en = lang === 'en';
+  const sm = document.getElementById('sideMenu');
+  sm.classList.add('no-trans');
+  document.documentElement.lang = en ? 'en' : 'ar';
+  document.documentElement.dir = en ? 'ltr' : 'rtl';
+  [['#langEn', en], ['#langEn2', en], ['#langAr', !en], ['#langAr2', !en]].forEach(([sel, on]) => {
+    const b = document.querySelector(sel); if (!b) return;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  textNodes.forEach(([node, orig]) => {
+    if (!en) { node.nodeValue = orig; return; }
+    const key = orig.trim();
+    if (I18N[key]) node.nodeValue = orig.replace(key, I18N[key]);
+  });
+  attrNodes.forEach(([el, a, orig]) => {
+    el.setAttribute(a, en && I18N[orig.trim()] ? I18N[orig.trim()] : orig);
+  });
+  document.querySelectorAll('#fService optgroup').forEach(g => {
+    if (!g.dataset.ar) g.dataset.ar = g.label;
+    g.label = en ? (I18N[g.dataset.ar] || g.dataset.ar) : g.dataset.ar;
+  });
+  const h = document.getElementById('headline');
+  h.innerHTML = en ? 'Aluminum facades &amp; windows, <em>measured to fit</em>' : headlineAr;
+  if (en) splitHeadline();
+  document.title = en ? 'Memar Aluminum — Book a Site Visit & Quote' : titleAr;
+  if (metaDesc) metaDesc.content = en
+    ? 'Aluminum windows and doors, glass facades, cladding and curtain walls. Book an inspection and measurement before your quote.'
+    : metaAr;
+  waLinks.forEach(([a, orig]) => {
+    if (!en) { a.href = orig; return; }
+    const m = orig.match(/text=([^&]+)/);
+    if (!m) return;
+    const ar = decodeURIComponent(m[1]);
+    if (WA_EN[ar]) a.href = orig.replace(m[1], encodeURIComponent(WA_EN[ar]));
+  });
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const cur = el.textContent.replace(/[^0-9\u0660-\u0669]/g, '');
+    if (cur && cur !== '٠' && cur !== '0')
+      el.textContent = (+el.dataset.count).toLocaleString(en ? 'en-US' : 'ar-EG');
+  });
+  void sm.offsetWidth;
+  requestAnimationFrame(() => sm.classList.remove('no-trans'));
+  try { localStorage.setItem('memar-lang', lang); } catch (e) {}
+}
+['#langEn', '#langEn2'].forEach(sel =>
+  document.querySelector(sel).addEventListener('click', () => setLang('en')));
+['#langAr', '#langAr2'].forEach(sel =>
+  document.querySelector(sel).addEventListener('click', () => setLang('ar')));
+try { if (localStorage.getItem('memar-lang') === 'en') setLang('en'); } catch (e) {}
+</script>
+</body></html>
